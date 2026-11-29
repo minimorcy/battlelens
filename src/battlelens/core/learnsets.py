@@ -93,6 +93,10 @@ class Learnsets:
     def all_moves(self) -> list[Move]:
         return [self._move(mid) for mid in self._moves]
 
+    def generations(self, pokemon: str) -> tuple[int, ...]:
+        """Generaciones en las que el Pokémon tiene movimientos (show-pokemon-generations D1)."""
+        return tuple(sorted({self._vg[vg][0] for vg in self._pokemon.get(pokemon, {}) if vg in self._vg}))
+
     def level_up_moves(self, pokemon: str, version_group: str) -> list[Move]:
         index = self._pokemon.get(pokemon, {}).get(version_group)
         if index is None:

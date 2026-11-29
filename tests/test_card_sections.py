@@ -85,6 +85,39 @@ def test_plegar_deja_solo_el_titulo(qapp, dex):
     overlay.close()
 
 
+@windows
+def test_la_ficha_muestra_las_generaciones(qapp, dex):
+    from PyQt6.QtWidgets import QLabel
+
+    from battlelens.ui.overlay import Overlay
+
+    overlay = Overlay(dex, "es", mode="competitive")
+    overlay.show_battle([dex.view(399, "sword-shield")], dex.view(9, "sword-shield"), None, [50], 50)
+    qapp.processEvents()
+    label = overlay._cards[0].findChild(QLabel, "generations")
+    assert label is not None
+    assert label.toolTip() == "Aparece en las generaciones: 4, 5, 6, 7, 8"
+    overlay.close()
+
+
+@windows
+def test_sin_learnsets_no_hay_tira_de_generaciones(qapp, dex, monkeypatch):
+    from PyQt6.QtWidgets import QLabel
+
+    from battlelens.core.learnsets import Learnsets, LearnsetsMissingError
+    from battlelens.ui.overlay import Overlay
+
+    def missing():
+        raise LearnsetsMissingError("falta")
+
+    monkeypatch.setattr(Learnsets, "get", missing)
+    overlay = Overlay(dex, "es", mode="competitive")
+    overlay.show_battle([dex.view(399, "sword-shield")], dex.view(9, "sword-shield"), None, [50], 50)
+    qapp.processEvents()
+    assert overlay._cards[0].findChild(QLabel, "generations") is None
+    overlay.close()
+
+
 # ---- ficha del stream -----------------------------------------------------------------------
 
 def test_stream_sin_las_secciones_ocultas(dex):
