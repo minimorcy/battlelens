@@ -4,7 +4,7 @@
 
 **Instant info card for your opponent in Pokémon games, on any PC emulator.**
 
-During a battle, BattleLens shows next to the emulator your opponent's types, weaknesses, what it's strong against, resistances and immunities, base stats, abilities (with their description on hover), catch rate and evolution chain, plus how your own Pokémon fares against it.
+During a battle, BattleLens shows next to the emulator your opponent's types, weaknesses, what it's strong against, resistances and immunities, base stats, abilities (with their description on hover), catch rate, the generation it debuted in and evolution chain, plus how your own Pokémon fares against it.
 
 It doesn't read the emulator's memory: it reads **the opponent's name on screen** with Windows' built-in OCR. That's why it works with any emulator (mGBA, DeSmuME, melonDS, Citra…) and any generation, after a one-time calibration per game.
 

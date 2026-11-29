@@ -53,6 +53,13 @@ def test_forma_regional_tiene_movimientos():
     assert Learnsets.get().probable_moves("zigzagoon-galar", 5, "sword-shield", 8)
 
 
+def test_generacion_de_debut(dex):
+    assert dex.view(399, "sword-shield").debut == 4
+    assert dex.view(263, "sword-shield").debut == 8  # Zigzagoon de Galar
+    assert dex.view(263, "ruby-sapphire").debut == 3
+    assert dex.view(6, "x-y", form="charizard-mega-x").debut == 6
+
+
 # ---- estadísticas a su nivel ------------------------------------------------------
 
 def test_rangos_garchomp_nivel_50(dex):

@@ -4,6 +4,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-11-29
+
+### Añadido
+- La cabecera de la ficha (modos Normal y Competitivo, overlay y panel) muestra «Gen N» junto al número de la Pokédex: la generación en que debutó el Pokémon (o la forma: Zigzagoon de Galar, Gen 8). Al pasar el ratón lo explica. Se muestra siempre.
+
+### English
+
+**Added**
+- The card header (Normal and Competitive modes, overlay and panel) shows "Gen N" next to the Pokédex number: the generation the Pokémon (or form: Galarian Zigzagoon, Gen 8) debuted in, explained on hover. Always shown.
+
 ## [0.11.0] - 2026-11-29
 
 ### Cambiado

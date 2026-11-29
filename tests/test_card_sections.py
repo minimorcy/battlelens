@@ -85,6 +85,21 @@ def test_plegar_deja_solo_el_titulo(qapp, dex):
     overlay.close()
 
 
+@windows
+def test_la_ficha_muestra_la_generacion_de_debut(qapp, dex):
+    from PyQt6.QtWidgets import QLabel
+
+    from battlelens.ui.overlay import Overlay
+
+    overlay = Overlay(dex, "es", mode="competitive")
+    overlay.show_battle([dex.view(399, "sword-shield")], dex.view(9, "sword-shield"), None, [50], 50)
+    qapp.processEvents()
+    label = overlay._cards[0].findChild(QLabel, "number")
+    assert label.text() == "#0399 · Gen 4"
+    assert label.toolTip() == "Debutó en la generación 4"
+    overlay.close()
+
+
 # ---- ficha del stream -----------------------------------------------------------------------
 
 def test_stream_sin_las_secciones_ocultas(dex):

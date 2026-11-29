@@ -532,22 +532,28 @@ class Overlay(QWidget):
             lvl.setObjectName("level")
             lvl.setStyleSheet(f"color:{theme.ACCENT}; font-size:13px; font-weight:700;")
             top.addWidget(lvl, alignment=Qt.AlignmentFlag.AlignTop)
-        number = QLabel(f"#{view.species_id:04d}")
+        number = QLabel(f"#{view.species_id:04d}" + (f" · Gen {view.debut}" if view.debut else ""))
+        number.setObjectName("number")
         number.setStyleSheet(f"color:{theme.TEXT_MUTED}; font-size:12px;")
+        if view.debut:
+            number.setToolTip(_("Debutó en la generación {generation}", generation=view.debut))
         top.addWidget(number, alignment=Qt.AlignmentFlag.AlignTop)
         if closable:
             top.addWidget(self._close_button(), alignment=Qt.AlignmentFlag.AlignTop)
         box.addLayout(top)
-        types = self._types_row(view.types, solid=True)
+        types = QVBoxLayout()
+        types.setSpacing(4)
+        types.addWidget(self._types_row(view.types, solid=True))
         sprite = self._sprite_slot(view, tint)
         if sprite is not None:  # la imagen junto a los tipos: el nombre y la captura conservan todo el ancho
             beside = QHBoxLayout()
             beside.setSpacing(10)
             beside.addWidget(sprite)
-            beside.addWidget(types, 1, Qt.AlignmentFlag.AlignVCenter)
+            beside.addLayout(types, 1)
+            beside.setAlignment(types, Qt.AlignmentFlag.AlignVCenter)
             box.addLayout(beside)
         else:
-            box.addWidget(types)
+            box.addLayout(types)
         self._capture(view, box)
         if not self.competitive:
             total = QLabel(_("Total estadísticas base: {total}", total=f"<b>{view.stat_total}</b>"))
