@@ -78,7 +78,7 @@ Todo se puede cambiar desde bandeja → **Ajustes…** (los cambios se aplican a
 | `recognition.debug` | `false` | Guarda en `debug/` cada recorte y lo que leyó el OCR |
 | `detection.enabled` | `true` | Detección automática del combate (también desde la bandeja) |
 | `detection.interval_ms` | `500` | Cada cuánto se vigila la región del nombre |
-| `detection.hide_after_seconds` | `4` | Segundos sin ver al rival hasta ocultar la ficha (0 = nunca) |
+| `detection.hide_after_seconds` | `6` | Segundos sin ver al rival hasta ocultar la ficha (0 = nunca) |
 | `overlay.mode` | `normal` | Ficha `normal` (compacta) o `competitive` (completa) |
 | `overlay.display` | `overlay` | `overlay` (sobre el juego) o `panel` (ventana aparte con las fichas, las tablas y el buscador) |
 | `hotkeys.toggle_mode` | `Ctrl+Alt+M` | Cambiar de modo |

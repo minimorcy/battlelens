@@ -94,6 +94,7 @@ EN: dict[str, str] = {
         "in Settings › Profiles).",
     "Primero dibuja un rectángulo sobre el nombre.": "First draw a rectangle over the name.",
     "Volver a capturar": "Capture again",
+    "Selecciona: {target}": "Select: {target}",
     "¿No está a la vista? Haz que se vea en el emulador (por ejemplo, abre el menú de "
     "Luchar) y pulsa «Volver a capturar».":
         "Not on screen? Make it visible in the emulator (for example, open the Fight menu) "

@@ -126,7 +126,7 @@ class Config:
     auto_hide_seconds: float = 0.0
     detection_enabled: bool = True
     detection_interval_ms: int = 500
-    detection_hide_after_seconds: float = 4.0
+    detection_hide_after_seconds: float = 6.0
     detection_require_level: bool = True
     start_screen: bool = True
     updates_check: bool = True

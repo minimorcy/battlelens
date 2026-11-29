@@ -536,6 +536,12 @@ def test_modo_stream_publica_y_oculta(qapp, controller, tmp_path):
         controller.overlay.show()
         controller._end_battle()  # la detección da por terminado el combate
         assert not controller.stream_state.visible and not controller.overlay.isVisible()
+
+        controller.panel.dock()  # modo Panel: la ficha del último rival se queda; la del stream, no
+        controller._show_battle((66, None, 813), "sword-shield", None, (16, None, 15))
+        controller._end_battle()
+        assert not controller.stream_state.visible and controller.overlay.isVisible()
+        controller.panel.undock()
     finally:
         controller.set_stream_enabled(False)
     assert not controller.stream_server.running and not controller.tray.copy_url_action.isEnabled()
@@ -709,19 +715,20 @@ def test_cambiar_de_perfil_con_otras_regiones_no_rompe_la_deteccion(controller):
 
 
 def test_calibrar_a_mano_pide_rival_tu_pokemon_y_ataques(controller, monkeypatch):
-    """Calibrar nuevo perfil: el rival y, opcionales, tu Pokémon y el menú de ataques (con otra captura)."""
+    """Calibrar nuevo perfil: el rival y, opcionales, el 2.º rival, tu Pokémon y el menú de ataques (con otra captura)."""
     from battlelens import app as app_module
     from battlelens.core.profiles import Region
 
     first, menu = np.zeros((480, 720, 3), np.uint8), np.ones((480, 720, 3), np.uint8)
-    drawn = {"rival": Region(0.6, 0.05, 0.3, 0.08), "own": Region(0.05, 0.6, 0.3, 0.08), "moves": Region(0.5, 0.75, 0.45, 0.2)}
+    drawn = {"rival": Region(0.6, 0.05, 0.3, 0.08), "rival2": Region(0.2, 0.05, 0.3, 0.08),
+             "own": Region(0.05, 0.6, 0.3, 0.08), "moves": Region(0.5, 0.75, 0.45, 0.2)}
     asked = []
 
     class FakeCalibration:
         def __init__(self, image, title, target=app_module.Controller.REGION_TARGETS["rival"], optional=False,
                      recapture=None):
             role = next(r for r, t in app_module.Controller.REGION_TARGETS.items() if t == target)
-            asked.append((role, optional, recapture is not None))
+            asked.append((role, optional, recapture is not None, title[-5:]))
             self.image = recapture() if role == "moves" else image  # «Volver a capturar» con el menú abierto
             self.region = drawn[role]
 
@@ -733,9 +740,11 @@ def test_calibrar_a_mano_pide_rival_tu_pokemon_y_ataques(controller, monkeypatch
     monkeypatch.setattr(controller, "_capture_for_calibration", lambda: menu)
     controller.tray.notify = lambda msg, warning=False: None
     controller._calibrate_new_with(first)
-    assert asked == [("rival", False, False), ("own", True, True), ("moves", True, True)]
+    assert asked == [("rival", False, False, "(1/4)"), ("rival2", True, True, "(2/4)"), ("own", True, True, "(3/4)"),
+                     ("moves", True, True, "(4/4)")]
     profile = controller.profiles.active
-    assert (profile.region, profile.own_region, profile.moves_region) == (drawn["rival"], drawn["own"], drawn["moves"])
+    assert (profile.region, profile.rival2_region, profile.own_region, profile.moves_region) == (
+        drawn["rival"], drawn["rival2"], drawn["own"], drawn["moves"])
 
 
 def test_calibrar_a_mano_saltando_lo_opcional(controller, monkeypatch):
@@ -756,6 +765,7 @@ def test_calibrar_a_mano_saltando_lo_opcional(controller, monkeypatch):
     controller._calibrate_new_with(np.zeros((480, 720, 3), np.uint8))
     profile = controller.profiles.active
     assert profile.name == "Solo rival" and profile.own_region is None and profile.moves_region is None
+    assert profile.rival2_region is None
 
 
 def test_ctrl_c_cierra_la_app_y_los_errores_se_registran(qapp, monkeypatch, caplog):

@@ -19,11 +19,23 @@ Un perfil SHALL contener: identificador, nombre visible, región del nombre del 
 - **THEN** se carga correctamente sin región del 2.º rival ni de tu Pokémon
 
 ### Requirement: Calibración interactiva
-El sistema SHALL ofrecer un modo de calibración que muestre una captura de la ventana objetivo y permita dibujar con el ratón un rectángulo sobre ella, confirmarlo con Enter o cancelarlo con Esc. Al confirmar un perfil nuevo, el sistema MUST pedir el nombre del perfil y el juego, proponiendo ambos según el juego detectado en el título de la ventana. Como alternativa a dibujar las regiones, el sistema SHALL ofrecer crear el perfil con un preset del juego (spec `game-presets`).
+El sistema SHALL ofrecer un modo de calibración que muestre una captura de la ventana objetivo y permita dibujar con el ratón un rectángulo sobre ella, confirmarlo con Enter o cancelarlo con Esc. El diálogo MUST mostrar qué hay que seleccionar (por ejemplo, «nombre del Pokémon rival») como encabezado destacado encima de la captura, con las teclas como texto secundario. La calibración a mano de un perfil nuevo SHALL pedir, en este orden, la región del rival (obligatoria) y, de forma opcional (Esc o «Saltar»), la del 2.º rival (combates dobles), la de tu Pokémon y la del menú de ataques, indicando el paso en el título (1/4 … 4/4). Al confirmar un perfil nuevo, el sistema MUST pedir el nombre del perfil y el juego, proponiendo ambos según el juego detectado en el título de la ventana. Como alternativa a dibujar las regiones, el sistema SHALL ofrecer crear el perfil con un preset del juego (spec `game-presets`).
 
 #### Scenario: Calibración completada
 - **WHEN** el usuario dibuja un rectángulo, pulsa Enter, y confirma nombre y juego
 - **THEN** se crea el perfil con esa región y ese juego, y pasa a ser el perfil activo
+
+#### Scenario: Perfil de combates dobles a mano
+- **WHEN** el usuario calibra a mano un perfil nuevo y dibuja el rival y el 2.º rival, y salta tu Pokémon y el menú de ataques
+- **THEN** se crea el perfil con la región del rival y la del 2.º rival, sin las demás
+
+#### Scenario: Saltar el 2.º rival
+- **WHEN** el usuario pulsa Esc en el paso del 2.º rival
+- **THEN** la calibración sigue con tu Pokémon y el perfil se crea sin región del 2.º rival
+
+#### Scenario: Objetivo destacado
+- **WHEN** se abre el diálogo de calibración de la región de tu Pokémon
+- **THEN** encima de la captura aparece destacado «nombre de tu Pokémon»
 
 #### Scenario: Juego propuesto
 - **WHEN** se calibra un perfil nuevo con la ventana "… | Pokémon Espada (64-bit) | …"
