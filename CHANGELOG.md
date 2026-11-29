@@ -4,6 +4,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-11-29
+
 ### Cambiado
 - En el modo panel, al terminar el combate la ficha del último rival se queda hasta que se reconoce otro o la ocultas tú (atajo o ✕); en el modo overlay y en el stream se oculta como antes. «Ocultar al terminar el combate tras» pasa de 4 a 6 s por defecto.
 - «Calibrar a mano…» tiene cuatro pasos: rival (obligatorio) y, opcionales, 2.º rival (combates dobles), tu Pokémon y menú de ataques. El diálogo muestra arriba «Selecciona: …» en grande, con la ayuda de teclas debajo.
