@@ -53,6 +53,14 @@ def test_forma_regional_tiene_movimientos():
     assert Learnsets.get().probable_moves("zigzagoon-galar", 5, "sword-shield", 8)
 
 
+def test_generaciones_en_las_que_aparece():
+    ls = Learnsets.get()
+    assert ls.generations("bidoof") == (4, 5, 6, 7, 8)
+    assert ls.generations("meltan") == (7, 8)
+    assert ls.generations("zigzagoon-galar") == (8,)
+    assert ls.generations("no-existe") == ()
+
+
 # ---- estadísticas a su nivel ------------------------------------------------------
 
 def test_rangos_garchomp_nivel_50(dex):

@@ -4,6 +4,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Unreleased]
 
+### Añadido
+- La cabecera de la ficha (modos Normal y Competitivo, overlay y panel) muestra bajo los tipos una tira con las generaciones 1-9: resaltadas las que incluyen al Pokémon (la forma mostrada), atenuadas el resto. Sale de los datos de PokéAPI, así que Leyendas Z-A, Mega Dimension y Champions aún no cuentan. Se muestra siempre.
+
+### English
+
+**Added**
+- The card header (Normal and Competitive modes, overlay and panel) shows under the types a strip with generations 1-9: highlighted where the Pokémon (the shown form) appears, dimmed otherwise. It comes from PokéAPI data, so Legends Z-A, Mega Dimension and Champions don't count yet. Always shown.
+
 ## [0.11.0] - 2026-11-29
 
 ### Cambiado
