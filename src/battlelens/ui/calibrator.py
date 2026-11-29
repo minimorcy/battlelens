@@ -116,11 +116,18 @@ class CalibrationDialog(QDialog):
         ))
         help_text.setTextFormat(Qt.TextFormat.RichText)
         help_text.setWordWrap(True)
+        help_text.setStyleSheet("color: palette(placeholder-text);")  # las teclas, en segundo plano
+        heading = _(target)
+        self.heading = QLabel(_("Selecciona: {target}", target=heading[:1].upper() + heading[1:]))
+        self.heading.setObjectName("calibration-target")
+        self.heading.setWordWrap(True)
+        self.heading.setStyleSheet("font-size: 18pt; font-weight: 700;")
         self._error = QLabel()
         self._error.setStyleSheet("color:#e5484d; font-weight:600;")
         self._selector = _Selector(image, self._max_size)
 
         self._layout = QVBoxLayout(self)
+        self._layout.addWidget(self.heading)
         self._layout.addWidget(help_text)
         self._layout.addWidget(self._selector, alignment=Qt.AlignmentFlag.AlignCenter)
         self._layout.addWidget(self._error)
@@ -130,7 +137,7 @@ class CalibrationDialog(QDialog):
             hint = QLabel(_("¿No está a la vista? Haz que se vea en el emulador (por ejemplo, abre el menú de "
                             "Luchar) y pulsa «Volver a capturar»."))
             hint.setWordWrap(True)
-            self._layout.insertWidget(1, hint)
+            self._layout.insertWidget(2, hint)  # tras el encabezado y la ayuda
             again = buttons.addButton(_("Volver a capturar"), QDialogButtonBox.ButtonRole.ActionRole)
             again.setAutoDefault(False)
             again.clicked.connect(self._capture_again)

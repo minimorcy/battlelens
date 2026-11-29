@@ -167,7 +167,7 @@ def test_config_antigua_sin_deteccion_usa_valores_por_defecto(tmp_path):
     path.write_text('[recognition]\nthreshold = 80\n', encoding="utf-8")
     cfg = load_config(path)
     assert cfg.detection_enabled is True and cfg.detection_interval_ms == 500
-    assert cfg.detection_hide_after_seconds == 4
+    assert cfg.detection_hide_after_seconds == 6
 
 
 def test_plantilla_incluye_deteccion(tmp_path):
