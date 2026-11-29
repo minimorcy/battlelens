@@ -256,6 +256,7 @@ class SpeciesView:
     strong_against: tuple[str, ...] = field(default_factory=tuple)
     form_id: str | None = None  # identificador de la forma mostrada (el de la especie si es la base)
     base_pokemon: str | None = None  # Pokémon de la especie, para los movimientos de las megas
+    debut: int | None = None  # generación en que debutó la forma mostrada (show-debut-generation)
 
     def effects_against(self, attacking: str) -> tuple[AbilityEffect, ...]:
         return tuple(e for e in self.ability_effects if e.type == attacking)
@@ -614,4 +615,5 @@ class Pokedex:
             ability_effects=self.ability_effects(types, abilities, generation),
             form_id=form.identifier if form else species.identifier,
             base_pokemon=species.pokemon,
+            debut=debut.generation if form and (debut := self.get_game(form.introduced)) else species.generation,
         )

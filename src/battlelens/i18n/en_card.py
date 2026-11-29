@@ -5,7 +5,7 @@ EN: dict[str, str] = {
     "Nv. {level}": "Lv. {level}",
     "Nv. ?": "Lv. ?",
     "Captura: {rate} · {difficulty}": "Catch rate: {rate} · {difficulty}",
-    "Aparece en las generaciones: {generations}": "Appears in generations: {generations}",
+    "Debutó en la generación {generation}": "Debuted in generation {generation}",
     # Dificultad de captura (core/pokedex.py; claves internas en español)
     "Fácil": "Easy",
     "Media": "Medium",

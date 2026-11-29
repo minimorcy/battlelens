@@ -28,7 +28,7 @@ from ..core.competitive import (
     weight_move_power,
 )
 from ..core.learnsets import Learnsets, LearnsetsMissingError, Move
-from ..core.pokedex import CURRENT_GENERATION, Pokedex, Species, SpeciesView
+from ..core.pokedex import Pokedex, Species, SpeciesView
 from ..core.matchup import Matchup, Verdict, effective_multiplier, matchup
 from ..i18n import N_, _, get_language
 from . import theme
@@ -532,8 +532,11 @@ class Overlay(QWidget):
             lvl.setObjectName("level")
             lvl.setStyleSheet(f"color:{theme.ACCENT}; font-size:13px; font-weight:700;")
             top.addWidget(lvl, alignment=Qt.AlignmentFlag.AlignTop)
-        number = QLabel(f"#{view.species_id:04d}")
+        number = QLabel(f"#{view.species_id:04d}" + (f" · Gen {view.debut}" if view.debut else ""))
+        number.setObjectName("number")
         number.setStyleSheet(f"color:{theme.TEXT_MUTED}; font-size:12px;")
+        if view.debut:
+            number.setToolTip(_("Debutó en la generación {generation}", generation=view.debut))
         top.addWidget(number, alignment=Qt.AlignmentFlag.AlignTop)
         if closable:
             top.addWidget(self._close_button(), alignment=Qt.AlignmentFlag.AlignTop)
@@ -541,9 +544,6 @@ class Overlay(QWidget):
         types = QVBoxLayout()
         types.setSpacing(4)
         types.addWidget(self._types_row(view.types, solid=True))
-        generations = self._generations(view)
-        if generations is not None:
-            types.addWidget(generations)
         sprite = self._sprite_slot(view, tint)
         if sprite is not None:  # la imagen junto a los tipos: el nombre y la captura conservan todo el ancho
             beside = QHBoxLayout()
@@ -562,28 +562,6 @@ class Overlay(QWidget):
             total.setStyleSheet(f"color:{theme.TEXT_MUTED}; font-size:11px;")
             box.addWidget(total)
         layout.addWidget(head)
-
-    def _generations(self, view: SpeciesView) -> QLabel | None:
-        """Tira 1-9 con las generaciones en que aparece, la forma o su base (show-pokemon-generations D2-D4)."""
-        try:
-            learnsets = Learnsets.get()
-        except LearnsetsMissingError:
-            return None
-        present = learnsets.generations(view.pokemon or "") or learnsets.generations(view.base_pokemon or "")
-        if not present:
-            return None
-        cells = [
-            f"<b>{g}</b>" if g in present else f"<span style='color:#5c6275'>{g}</span>"  # Qt rich text: sin rgba
-            for g in range(1, CURRENT_GENERATION + 1)
-        ]
-        strip = QLabel("&nbsp;&nbsp;".join(cells))
-        strip.setObjectName("generations")
-        strip.setTextFormat(Qt.TextFormat.RichText)
-        strip.setStyleSheet("font-size:11px;")
-        text = _("Aparece en las generaciones: {generations}", generations=", ".join(map(str, present)))
-        strip.setToolTip(text)
-        strip.setAccessibleName(text)
-        return strip
 
     def _sprite_slot(self, view: SpeciesView, tint: str) -> QLabel | None:
         """Recuadro de la imagen: se reserva si el sprite está o se está descargando, para que la ficha
