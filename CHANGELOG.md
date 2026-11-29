@@ -4,15 +4,23 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-11-29
+
 ### Cambiado
 - En el modo panel, al terminar el combate la ficha del último rival se queda hasta que se reconoce otro o la ocultas tú (atajo o ✕); en el modo overlay y en el stream se oculta como antes. «Ocultar al terminar el combate tras» pasa de 4 a 6 s por defecto.
 - «Calibrar a mano…» tiene cuatro pasos: rival (obligatorio) y, opcionales, 2.º rival (combates dobles), tu Pokémon y menú de ataques. El diálogo muestra arriba «Selecciona: …» en grande, con la ayuda de teclas debajo.
+
+### Corregido
+- Reconoce nombres en los que el OCR lee la «W» como «u» y la «M» como «n» (Pawmo leído como «p auno»).
 
 ### English
 
 **Changed**
 - In panel mode, when the battle ends the last opponent's card stays until another one is recognized or you hide it yourself (shortcut or ✕); in overlay mode and on the stream it hides as before. "Hide when the battle ends, after" goes from 4 to 6 s by default.
 - "Calibrate manually…" now has four steps: opponent (required) and, optionally, 2nd opponent (double battles), your Pokémon and moves menu. The dialog shows "Select: …" in large type at the top, with the key help below.
+
+**Fixed**
+- Recognizes names where the OCR reads "W" as "u" and "M" as "n" (Pawmo read as "p auno").
 
 ## [0.10.0] - 2026-11-17
 
