@@ -4,6 +4,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Unreleased]
 
+### Cambiado
+- La tira de generaciones 1-9 de la cabecera, que no se entendía, se sustituye por «Gen N» junto al número de la Pokédex: la generación en que debutó el Pokémon (o la forma: Zigzagoon de Galar, Gen 8).
+
+### English
+
+**Changed**
+- The card header's 1-9 generation strip, which was hard to read, is replaced by "Gen N" next to the Pokédex number: the generation the Pokémon (or form: Galarian Zigzagoon, Gen 8) debuted in.
+
 ## [0.12.0] - 2026-11-29
 
 ### Añadido

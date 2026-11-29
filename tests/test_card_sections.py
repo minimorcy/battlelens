@@ -86,7 +86,7 @@ def test_plegar_deja_solo_el_titulo(qapp, dex):
 
 
 @windows
-def test_la_ficha_muestra_las_generaciones(qapp, dex):
+def test_la_ficha_muestra_la_generacion_de_debut(qapp, dex):
     from PyQt6.QtWidgets import QLabel
 
     from battlelens.ui.overlay import Overlay
@@ -94,27 +94,9 @@ def test_la_ficha_muestra_las_generaciones(qapp, dex):
     overlay = Overlay(dex, "es", mode="competitive")
     overlay.show_battle([dex.view(399, "sword-shield")], dex.view(9, "sword-shield"), None, [50], 50)
     qapp.processEvents()
-    label = overlay._cards[0].findChild(QLabel, "generations")
-    assert label is not None
-    assert label.toolTip() == "Aparece en las generaciones: 4, 5, 6, 7, 8"
-    overlay.close()
-
-
-@windows
-def test_sin_learnsets_no_hay_tira_de_generaciones(qapp, dex, monkeypatch):
-    from PyQt6.QtWidgets import QLabel
-
-    from battlelens.core.learnsets import Learnsets, LearnsetsMissingError
-    from battlelens.ui.overlay import Overlay
-
-    def missing():
-        raise LearnsetsMissingError("falta")
-
-    monkeypatch.setattr(Learnsets, "get", missing)
-    overlay = Overlay(dex, "es", mode="competitive")
-    overlay.show_battle([dex.view(399, "sword-shield")], dex.view(9, "sword-shield"), None, [50], 50)
-    qapp.processEvents()
-    assert overlay._cards[0].findChild(QLabel, "generations") is None
+    label = overlay._cards[0].findChild(QLabel, "number")
+    assert label.text() == "#0399 · Gen 4"
+    assert label.toolTip() == "Debutó en la generación 4"
     overlay.close()
 
 
