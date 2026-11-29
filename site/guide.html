@@ -199,11 +199,11 @@
             <li>En un combate, pulsa <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> (o <i>Ajustes › Perfiles → Calibrar a mano…</i>). Si ya tienes un perfil activo, elige <b>Crear un perfil nuevo…</b> (ver <a href="#modificar-perfil">Modificar un perfil</a>).</li>
             <li>Dibuja con el ratón un rectángulo que cubra el <b>nombre del rival</b>. Cuanto más ajustado, mejor; no pasa nada si incluye el nivel.</li>
             <li>Pulsa <kbd>Enter</kbd> para confirmar (<kbd>Esc</kbd> cancela).</li>
-            <li>Después, haz lo mismo con el <b>nombre de tu Pokémon</b> y con el <b>menú de ataques</b>. Son opcionales: <kbd>Esc</kbd> o <b>Saltar</b> pasan al siguiente. Si el menú de ataques no está a la vista, ábrelo en el emulador (menú de <i>Luchar</i>) y pulsa <b>Volver a capturar</b>.</li>
+            <li>Son cuatro pasos (<i>Calibrar nuevo perfil (1/4)</i> … <i>(4/4)</i>) y arriba ves en grande <i>Selecciona: …</i> con lo que toca marcar. El primero, el rival, es obligatorio. Los otros tres son opcionales (<kbd>Esc</kbd> o <b>Saltar</b> pasan al siguiente): el <b>2.º rival</b> (para combates dobles), el <b>nombre de tu Pokémon</b> y el <b>menú de ataques</b>. Si el menú de ataques no está a la vista, ábrelo en el emulador (menú de <i>Luchar</i>) y pulsa <b>Volver a capturar</b>.</li>
             <li>Revisa el nombre y el juego propuestos y acepta.</li>
           </ol>
           <figure class="shot">
-            <img src="assets/guide/es/calibrate.jpg" width="758" height="521" loading="lazy" alt="Calibración a mano con un recuadro amarillo sobre el nombre del rival">
+            <img src="assets/guide/es/calibrate.jpg" width="758" height="559" loading="lazy" alt="Calibración a mano con un recuadro amarillo sobre el nombre del rival">
           </figure>
           <p class="tip">Si vas a usar el modo <b>Competitivo</b>, incluye el <b>nivel</b> en el recuadro: BattleLens lo necesita para calcular las estadísticas reales y los movimientos probables.</p>
 
@@ -224,7 +224,7 @@
 
         <section class="g-section" id="ficha">
           <h2>La ficha en combate</h2>
-          <p>Con la <b>detección automática</b> activada no tienes que pulsar nada: en cuanto se ve el nombre del rival, la ficha aparece junto al emulador. Se oculta unos segundos después de terminar el combate (4 s por defecto).</p>
+          <p>Con la <b>detección automática</b> activada no tienes que pulsar nada: en cuanto se ve el nombre del rival, la ficha aparece junto al emulador. Se oculta unos segundos después de terminar el combate (6 s por defecto); en el <a href="#panel">modo panel</a> se queda la del último rival.</p>
           <div class="pair">
             <figure class="shot shot-card">
               <img src="assets/guide/es/card-default.png" width="300" height="309" loading="lazy" alt="Ficha de Machop en modo Normal con los ajustes de fábrica">
@@ -342,7 +342,7 @@
             <li>A la izquierda, la ficha del rival (o las dos en combates dobles), con desplazamiento si no cabe.</li>
             <li>En el centro, la <a href="#tabla-tipos">tabla de tipos</a> resaltada y la tabla de naturalezas, que crecen con la ventana. La de naturalezas se oculta desde la bandeja.</li>
             <li>A la derecha, el <a href="#buscar">buscador</a>, siempre a mano: escribe un nombre y su ficha sale debajo, sin tocar la del rival. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd> trae el panel delante con el cursor en el buscador y <kbd>Esc</kbd> vacía el campo.</li>
-            <li>Fuera del combate el panel sigue abierto y muestra <b>Esperando combate…</b>; el buscador y la ficha buscada siguen ahí.</li>
+            <li>Al terminar el combate el panel sigue abierto y conserva la ficha del último rival hasta que se reconoce otro o la ocultas tú (atajo o ✕); <b>Esperando combate…</b> sale cuando no hay ficha (aún no ha habido combate o la has ocultado). El buscador y la ficha buscada siguen ahí.</li>
             <li>Aparece solo al reconocer un rival sin quitarle el foco al juego, y no se pone encima de otras ventanas. Si lo cierras, vuelve con la siguiente ficha o desde la bandeja con <b>Mostrar el panel</b>.</li>
             <li>Recuerda su posición y su tamaño. Atajos, modos, secciones y stream funcionan igual.</li>
           </ul>
@@ -394,7 +394,7 @@
             <dt>Guardar recortes de depuración</dt><dd>Guarda cada recorte y lo que leyó el OCR. Útil para <a href="#problemas">diagnosticar</a>.</dd>
             <dt>Solo en la pantalla de combate</dt><dd>La ficha sale sola solo si se lee el <b>nivel</b> junto al nombre del rival, como en la barra de vida del combate. Así no salta en la Pokédex ni en los datos de tus Pokémon. Viene activada; desactívala si tus regiones no incluyen el nivel. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd> funciona siempre.</dd>
             <dt>Intervalo de vigilancia</dt><dd>Cada cuánto se mira la región del nombre (500 ms).</dd>
-            <dt>Ocultar al terminar el combate tras</dt><dd>Segundos sin ver al rival hasta ocultar la ficha (4 s; 0 = nunca).</dd>
+            <dt>Ocultar al terminar el combate tras</dt><dd>Segundos sin ver al rival hasta ocultar la ficha (6 s; 0 = nunca).</dd>
           </dl>
 
           <h3>Atajos</h3>
@@ -644,11 +644,11 @@
             <li>During a battle, press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> (or <i>Settings › Profiles → Calibrate manually…</i>). If you already have an active profile, choose <b>Create a new profile…</b> (see <a href="#edit-profile">Edit a profile</a>).</li>
             <li>Drag a rectangle over the <b>opponent's name</b>. The tighter, the better; it's fine if it includes the level.</li>
             <li>Press <kbd>Enter</kbd> to confirm (<kbd>Esc</kbd> cancels).</li>
-            <li>Then do the same for <b>your Pokémon's name</b> and the <b>moves menu</b>. They're optional: <kbd>Esc</kbd> or <b>Skip</b> moves on. If the moves menu isn't on screen, open it in the emulator (the <i>Fight</i> menu) and click <b>Capture again</b>.</li>
+            <li>There are four steps (<i>Calibrate new profile (1/4)</i> … <i>(4/4)</i>) and at the top you see <i>Select: …</i> in large type with what to mark. The first, the opponent, is required. The other three are optional (<kbd>Esc</kbd> or <b>Skip</b> moves on): the <b>2nd opponent</b> (for double battles), <b>your Pokémon's name</b> and the <b>moves menu</b>. If the moves menu isn't on screen, open it in the emulator (the <i>Fight</i> menu) and click <b>Capture again</b>.</li>
             <li>Check the suggested name and game, and accept.</li>
           </ol>
           <figure class="shot">
-            <img src="assets/guide/en/calibrate.jpg" width="758" height="505" loading="lazy" alt="Manual calibration with a yellow box over the opponent's name">
+            <img src="assets/guide/en/calibrate.jpg" width="758" height="543" loading="lazy" alt="Manual calibration with a yellow box over the opponent's name">
           </figure>
           <p class="tip">If you'll use <b>Competitive</b> mode, include the <b>level</b> in the box: BattleLens needs it for the actual stats and the likely moves.</p>
 
@@ -669,7 +669,7 @@
 
         <section class="g-section" id="card">
           <h2>The card in battle</h2>
-          <p>With <b>automatic detection</b> on you don't press anything: as soon as the opponent's name is on screen, the card appears next to the emulator. It hides a few seconds after the battle ends (4 s by default).</p>
+          <p>With <b>automatic detection</b> on you don't press anything: as soon as the opponent's name is on screen, the card appears next to the emulator. It hides a few seconds after the battle ends (6 s by default); in <a href="#panel-mode">panel mode</a> the last opponent's card stays.</p>
           <div class="pair">
             <figure class="shot shot-card">
               <img src="assets/guide/en/card-default.png" width="300" height="309" loading="lazy" alt="Machop card in Normal mode with the default settings">
@@ -787,7 +787,7 @@
             <li>On the left, the opponent's card (or both in double battles), scrolling if it doesn't fit.</li>
             <li>In the middle, the highlighted <a href="#type-chart">type chart</a> and the nature chart, which grow with the window. Hide the nature chart from the tray.</li>
             <li>On the right, the <a href="#search">search box</a>, always at hand: type a name and its card shows below, without touching the opponent's. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd> brings the panel to the front with the cursor in the search box, and <kbd>Esc</kbd> clears it.</li>
-            <li>Outside battles the panel stays open and shows <b>Waiting for a battle…</b>; the search box and the searched card stay there.</li>
+            <li>When the battle ends the panel stays open and keeps the last opponent's card until another one is recognized or you hide it yourself (shortcut or ✕); <b>Waiting for a battle…</b> shows when there's no card (no battle yet, or you hid it). The search box and the searched card stay there.</li>
             <li>It appears by itself when an opponent is recognized, without taking focus from the game, and doesn't stay on top of other windows. If you close it, it comes back with the next card or from the tray with <b>Show the panel</b>.</li>
             <li>It remembers its position and size. Shortcuts, modes, sections and streaming work the same.</li>
           </ul>
@@ -839,7 +839,7 @@
             <dt>Save debug crops</dt><dd>Saves every crop and what the OCR read. Useful for <a href="#troubleshooting">troubleshooting</a>.</dd>
             <dt>Only on the battle screen</dt><dd>The card only shows up by itself if the <b>level</b> is read next to the opponent's name, as on the battle HP bar. That way it doesn't pop up in the Pokédex or on your Pokémon's summary. On by default; turn it off if your regions don't include the level. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd> always works.</dd>
             <dt>Polling interval</dt><dd>How often the name region is checked (500 ms).</dd>
-            <dt>Hide when the battle ends, after</dt><dd>Seconds without seeing the opponent before hiding the card (4 s; 0 = never).</dd>
+            <dt>Hide when the battle ends, after</dt><dd>Seconds without seeing the opponent before hiding the card (6 s; 0 = never).</dd>
           </dl>
 
           <h3>Shortcuts</h3>

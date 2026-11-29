@@ -78,7 +78,7 @@ Everything can be changed from tray → **Settings…** (*Ajustes…*) (changes 
 | `recognition.debug` | `false` | Saves every crop and what the OCR read into `debug/` |
 | `detection.enabled` | `true` | Automatic battle detection (also from the tray) |
 | `detection.interval_ms` | `500` | How often the name region is checked |
-| `detection.hide_after_seconds` | `4` | Seconds without seeing the opponent before hiding the card (0 = never) |
+| `detection.hide_after_seconds` | `6` | Seconds without seeing the opponent before hiding the card (0 = never) |
 | `overlay.mode` | `normal` | `normal` (compact) or `competitive` (full) card |
 | `overlay.display` | `overlay` | `overlay` (over the game) or `panel` (separate window with the cards, the charts and the search box) |
 | `hotkeys.toggle_mode` | `Ctrl+Alt+M` | Switch mode |

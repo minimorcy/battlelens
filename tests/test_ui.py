@@ -221,6 +221,14 @@ def test_calibrador_sin_opciones_no_tiene_botones(qapp):
     assert not CalibrationDialog(np.zeros((160, 240, 3), dtype=np.uint8), "test").findChildren(QPushButton)
 
 
+def test_calibrador_destaca_lo_que_hay_que_seleccionar(qapp):
+    from battlelens.ui.calibrator import CalibrationDialog
+
+    dialog = CalibrationDialog(np.zeros((160, 240, 3), dtype=np.uint8), "test", "nombre de tu Pokémon", optional=True)
+    assert dialog.heading.text() == "Selecciona: Nombre de tu Pokémon"
+    assert dialog.layout().itemAt(0).widget() is dialog.heading  # encima de la ayuda y de la captura
+
+
 def test_ficha_forma_regional(qapp, overlay, dex):
     overlay.show_species(dex.get_species(263), None, game="sword-shield")
     qapp.processEvents()

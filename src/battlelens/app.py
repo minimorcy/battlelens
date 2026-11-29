@@ -745,8 +745,10 @@ class Controller(QObject):
                 return
 
     def _end_battle(self) -> None:
-        """Fin del combate según la detección automática: se ocultan la ficha y la del stream."""
-        self.overlay.hide()
+        """Fin del combate según la detección automática: se ocultan la ficha y la del stream.
+        En modo Panel la ficha del último rival se queda para seguir consultándola (spec panel-window)."""
+        if not self.panel.docked:
+            self.overlay.hide()
         self.stream_state.set_visible(False)
 
     def hide_overlay(self) -> None:
@@ -1293,17 +1295,18 @@ class Controller(QObject):
         self.tray.notify(_("«{name}»: preset aplicado.", name=profile.name))
 
     def _calibrate_new_with(self, image) -> None:
-        """Calibración a mano de un perfil nuevo: el rival y, opcionalmente, tu Pokémon y el menú de ataques."""
+        """Calibración a mano de un perfil nuevo: el rival y, opcionalmente, el 2.º rival, tu Pokémon y el menú
+        de ataques."""
         title = _("Calibrar nuevo perfil")
-        dialog = CalibrationDialog(image, f"{title} (1/3)")
+        dialog = CalibrationDialog(image, f"{title} (1/4)")
         if not dialog.exec() or dialog.region is None:
             return
         detection = self.detector.detect_version(self._current_title())
         guess = detection.game_id if detection else None
         game_area = self.pipeline.game_area.area(image, guess)
         regions = {"rival": dialog.region}
-        for step, role in enumerate(("own", "moves"), start=2):
-            dialog = CalibrationDialog(image, f"{title} ({step}/3)", self.REGION_TARGETS[role], optional=True,
+        for step, role in enumerate(("rival2", "own", "moves"), start=2):
+            dialog = CalibrationDialog(image, f"{title} ({step}/4)", self.REGION_TARGETS[role], optional=True,
                                        recapture=self._capture_for_calibration)
             if dialog.exec() and dialog.region is not None:
                 regions[role] = self._anchor_region(dialog.region, dialog.image, guess, image)
@@ -1319,7 +1322,7 @@ class Controller(QObject):
         if game_id != guess:
             game_area = self.pipeline.game_area.area(image, game_id)
         profile = Profile(name, regions["rival"], game=game_id, own_region=regions.get("own"),
-                          moves_region=regions.get("moves"), game_area=game_area)
+                          moves_region=regions.get("moves"), rival2_region=regions.get("rival2"), game_area=game_area)
         self.profiles.save(profile, activate=True)
         self.battle.reset()
         self._save_state()
