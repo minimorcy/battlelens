@@ -4,23 +4,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Unreleased]
 
-### Cambiado
-- La tira de generaciones 1-9 de la cabecera, que no se entendía, se sustituye por «Gen N» junto al número de la Pokédex: la generación en que debutó el Pokémon (o la forma: Zigzagoon de Galar, Gen 8).
-
-### English
-
-**Changed**
-- The card header's 1-9 generation strip, which was hard to read, is replaced by "Gen N" next to the Pokédex number: the generation the Pokémon (or form: Galarian Zigzagoon, Gen 8) debuted in.
-
 ## [0.12.0] - 2026-11-29
 
 ### Añadido
-- La cabecera de la ficha (modos Normal y Competitivo, overlay y panel) muestra bajo los tipos una tira con las generaciones 1-9: resaltadas las que incluyen al Pokémon (la forma mostrada), atenuadas el resto. Sale de los datos de PokéAPI, así que Leyendas Z-A, Mega Dimension y Champions aún no cuentan. Se muestra siempre.
+- La cabecera de la ficha (modos Normal y Competitivo, overlay y panel) muestra «Gen N» junto al número de la Pokédex: la generación en que debutó el Pokémon (o la forma: Zigzagoon de Galar, Gen 8). Al pasar el ratón lo explica. Se muestra siempre.
 
 ### English
 
 **Added**
-- The card header (Normal and Competitive modes, overlay and panel) shows under the types a strip with generations 1-9: highlighted where the Pokémon (the shown form) appears, dimmed otherwise. It comes from PokéAPI data, so Legends Z-A, Mega Dimension and Champions don't count yet. Always shown.
+- The card header (Normal and Competitive modes, overlay and panel) shows "Gen N" next to the Pokédex number: the generation the Pokémon (or form: Galarian Zigzagoon, Gen 8) debuted in, explained on hover. Always shown.
 
 ## [0.11.0] - 2026-11-29
 
