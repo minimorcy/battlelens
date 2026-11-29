@@ -10,9 +10,9 @@ from .normalize import name_candidates, normalize_name
 from .pokedex import Pokedex
 
 DEFAULT_THRESHOLD = 80.0
-# Letras que el OCR confunde en las fuentes pixeladas de GBA/DS («A» leída como «R», «D» como «O»):
-# se compara también con ellas unificadas, con una pequeña penalización (add-game-presets).
-PIXEL_CONFUSIONS = str.maketrans("AD", "RO")
+# Letras que el OCR confunde («A» leída como «R», «D» como «O» en GBA/DS; «W» como «u» y «M» como «n»,
+# «Pawmo» → «p auno»): se compara también con ellas unificadas, con una pequeña penalización.
+PIXEL_CONFUSIONS = str.maketrans("ADWM", "ROUN")
 CONFUSION_PENALTY = 3.0
 MATCH_LANGUAGES = ("en", "es", "fr", "de", "it")
 # Nombre que solo existe en un idioma distinto del del juego (p. ej. «Blanas», Nuzleaf en alemán, frente a
