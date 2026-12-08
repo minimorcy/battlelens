@@ -274,6 +274,7 @@ def build(tables: dict[str, list[dict[str, str]]]) -> dict:
 
     # Formas regionales (design.md D2) y alternativas (add-alternate-forms D1)
     forms_by_species: dict[int, list[tuple[int, dict]]] = {}
+    form_by_id: dict[int, dict] = {}
     seen_profiles: dict[int, list[tuple]] = {}
     for r in tables["pokemon_forms"]:
         form = r["form_identifier"]
@@ -294,20 +295,16 @@ def build(tables: dict[str, list[dict[str, str]]]) -> dict:
             kind = "mega" if r.get("is_mega") == "1" or form.endswith("primal") else "alternate"
         introduced = vg_identifier.get(int(r["introduced_in_version_group_id"] or 0)) if r.get(
             "introduced_in_version_group_id") else None
-        forms_by_species.setdefault(sid, []).append(
-            (
-                int(r["form_order"] or 0),
-                {
-                    "identifier": r["identifier"],
-                    "form": form,
-                    "kind": kind,
-                    "introduced": DLC_BASE_GAME.get(introduced, introduced),
-                    "names": form_display_names(int(r["id"]), sid),
-                    "form_names": form_labels.get(int(r["id"]), {}),
-                    **data,
-                },
-            )
-        )
+        form_by_id[int(r["id"])] = {
+            "identifier": r["identifier"],
+            "form": form,
+            "kind": kind,
+            "introduced": DLC_BASE_GAME.get(introduced, introduced),
+            "names": form_display_names(int(r["id"]), sid),
+            "form_names": form_labels.get(int(r["id"]), {}),
+            **data,
+        }
+        forms_by_species.setdefault(sid, []).append((int(r["form_order"] or 0), form_by_id[int(r["id"])]))
 
     # Catálogo de juegos (grupos de versiones)
     version_names = localized(tables["version_names"], "version_id")
@@ -355,21 +352,30 @@ def build(tables: dict[str, list[dict[str, str]]]) -> dict:
     # Evoluciones: una condición por especie (D2) y nombres de los objetos implicados
     trigger_ident = {int(r["id"]): r["identifier"] for r in tables["evolution_triggers"]}
     item_ident = {int(r["id"]): r["identifier"] for r in tables["items"]}
+    # Las filas con forma de destino son de una forma regional (fix-regional-evolutions D1)
     evolution_rows: dict[int, dict[str, str]] = {}
+    form_evolution_rows: dict[int, dict[str, str]] = {}
+    fallback_rows: dict[int, dict[str, str]] = {}
     for r in tables["pokemon_evolution"]:
         sid = int(r["evolved_species_id"])
-        if sid not in evolution_rows or (r["is_default"] == "1" and evolution_rows[sid]["is_default"] != "1"):
-            evolution_rows[sid] = r
+        form_id = r.get("evolved_pokemon_form_id")
+        if form_id:
+            form_evolution_rows.setdefault(int(form_id), r)
+        target = fallback_rows if form_id else evolution_rows
+        if sid not in target or (r["is_default"] == "1" and target[sid]["is_default"] != "1"):
+            target[sid] = r
+    for sid, r in fallback_rows.items():
+        evolution_rows.setdefault(sid, r)
 
     def opt_int(value: str) -> int | None:
         return int(value) if value else None
 
     used_items: set[int] = set()
-    evolutions: dict[int, dict] = {}
-    for sid, r in evolution_rows.items():
+
+    def evolution_data(r: dict[str, str]) -> dict:
         item, held = opt_int(r["trigger_item_id"]), opt_int(r["held_item_id"])
         used_items.update(i for i in (item, held) if i is not None)
-        evolutions[sid] = {
+        return {
             "trigger": trigger_ident.get(int(r["evolution_trigger_id"]), "unclassified"),
             "min_level": opt_int(r["minimum_level"]),
             "item": item_ident.get(item) if item else None,
@@ -377,6 +383,11 @@ def build(tables: dict[str, list[dict[str, str]]]) -> dict:
             "min_happiness": opt_int(r["minimum_happiness"]),
             "time_of_day": r["time_of_day"] or None,
         }
+
+    evolutions = {sid: evolution_data(r) for sid, r in evolution_rows.items()}
+    for form_id, r in form_evolution_rows.items():
+        if form_id in form_by_id:
+            form_by_id[form_id]["evolution"] = evolution_data(r)
     item_names: dict[str, dict[str, str]] = {}
     for r in tables["item_names"]:
         iid = int(r["item_id"])

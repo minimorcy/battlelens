@@ -164,6 +164,17 @@ def test_condiciones_en_ingles(dex):
         i18n.set_language("es")
 
 
+def test_evolucion_de_forma_regional(dex):
+    alola = (("Vulpix", None),), (("Ninetales", "Piedra Hielo"),)
+    assert dex.view(37, None, form="vulpix-alola").evolution == alola  # forma elegida
+    assert dex.view(37, "sun-moon").evolution == alola  # forma automática del juego
+    assert dex.view(37, "red-blue").evolution[1] == (("Ninetales", "Piedra Fuego"),)
+
+
+def test_cadena_sin_formas_ignora_la_region(dex):
+    assert dex.evolution_stages(5, region="alola") == dex.evolution_stages(5)
+
+
 @pytest.mark.parametrize(("rate", "label"), [(255, "Fácil"), (190, "Fácil"), (140, "Media"), (45, "Difícil"), (3, "Muy difícil")])
 def test_dificultad_de_captura(rate, label):
     from battlelens.core.pokedex import capture_difficulty
