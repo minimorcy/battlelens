@@ -53,6 +53,7 @@ BattleLens usa el reconocimiento de texto que trae Windows. Casi todos los equip
 5. **Opcional: tu Pokémon y combates dobles.** En **Ajustes › Perfiles** (bandeja → *Perfil activo → Gestionar perfiles…*) puedes calibrar también el nombre de **tu Pokémon** y el del **2.º rival**:
    - Con tu Pokémon, cada ficha muestra **«Contra tu X»**: lo que le hacen tus tipos, lo que te hacen los suyos y un veredicto (**Ventaja / Neutral / Desventaja**). Si tu Pokémon tiene apodo, no se puede reconocer.
    - Con el 2.º rival, en los combates dobles aparecen dos fichas una al lado de la otra.
+   - Si en tu juego el nombre del primer rival está en otro sitio en los combates dobles, calibra también el **1.er rival (combates dobles)**: cuando se reconoce al 2.º rival, el primero se lee ahí en vez de en *Rival*.
    - **Tus movimientos:** calibra también el **menú de ataques** con el menú de «Luchar» abierto, sobre los 4 movimientos. Cada vez que lo abres, BattleLens lee los movimientos de tu Pokémon y los recuerda por especie; cada ficha muestra entonces **«Tus movimientos»** con cuánto le hace cada uno a ese rival. Mientras no se han leído, muestra los movimientos probables de tu Pokémon según su nivel.
 
 La interfaz está en **español o inglés**: sigue el idioma de Windows, o elígelo en *Ajustes → Idioma de la interfaz* (`interface.language`). Los datos Pokémon (nombres, tipos, habilidades, movimientos) son un ajuste aparte, disponible en español, inglés, francés, alemán e italiano (`overlay.language`).

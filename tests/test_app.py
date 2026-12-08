@@ -720,8 +720,8 @@ def test_calibrar_a_mano_pide_rival_tu_pokemon_y_ataques(controller, monkeypatch
     from battlelens.core.profiles import Region
 
     first, menu = np.zeros((480, 720, 3), np.uint8), np.ones((480, 720, 3), np.uint8)
-    drawn = {"rival": Region(0.6, 0.05, 0.3, 0.08), "rival2": Region(0.2, 0.05, 0.3, 0.08),
-             "own": Region(0.05, 0.6, 0.3, 0.08), "moves": Region(0.5, 0.75, 0.45, 0.2)}
+    drawn = {"rival": Region(0.6, 0.05, 0.3, 0.08), "rival_doubles": Region(0.6, 0.12, 0.3, 0.08),
+             "rival2": Region(0.2, 0.05, 0.3, 0.08), "own": Region(0.05, 0.6, 0.3, 0.08), "moves": Region(0.5, 0.75, 0.45, 0.2)}
     asked = []
 
     class FakeCalibration:
@@ -740,11 +740,12 @@ def test_calibrar_a_mano_pide_rival_tu_pokemon_y_ataques(controller, monkeypatch
     monkeypatch.setattr(controller, "_capture_for_calibration", lambda: menu)
     controller.tray.notify = lambda msg, warning=False: None
     controller._calibrate_new_with(first)
-    assert asked == [("rival", False, False, "(1/4)"), ("rival2", True, True, "(2/4)"), ("own", True, True, "(3/4)"),
-                     ("moves", True, True, "(4/4)")]
+    assert asked == [("rival", False, False, "(1/5)"), ("rival_doubles", True, True, "(2/5)"),
+                     ("rival2", True, True, "(3/5)"), ("own", True, True, "(4/5)"), ("moves", True, True, "(5/5)")]
     profile = controller.profiles.active
-    assert (profile.region, profile.rival2_region, profile.own_region, profile.moves_region) == (
-        drawn["rival"], drawn["rival2"], drawn["own"], drawn["moves"])
+    assert (profile.region, profile.rival_doubles_region, profile.rival2_region, profile.own_region,
+            profile.moves_region) == (drawn["rival"], drawn["rival_doubles"], drawn["rival2"], drawn["own"],
+                                      drawn["moves"])
 
 
 def test_calibrar_a_mano_saltando_lo_opcional(controller, monkeypatch):
@@ -765,7 +766,7 @@ def test_calibrar_a_mano_saltando_lo_opcional(controller, monkeypatch):
     controller._calibrate_new_with(np.zeros((480, 720, 3), np.uint8))
     profile = controller.profiles.active
     assert profile.name == "Solo rival" and profile.own_region is None and profile.moves_region is None
-    assert profile.rival2_region is None
+    assert profile.rival2_region is None and profile.rival_doubles_region is None
 
 
 def test_ctrl_c_cierra_la_app_y_los_errores_se_registran(qapp, monkeypatch, caplog):
@@ -824,6 +825,19 @@ def test_dobles_en_el_orden_de_la_pantalla(controller, monkeypatch, rival2_x, ex
     monkeypatch.setattr(controller.overlay, "show_battle", lambda rivals, *a: shown.append([v.name for v in rivals]))
     controller._show_battle((4, 1, None), "sword-shield", None, (12, 14, None))  # rival Charmander, 2.º Bulbasaur
     assert shown == [expected]
+
+
+def test_dobles_con_region_de_dobles_ordena_por_ella(controller, monkeypatch):
+    """Con región de dobles, el orden compara el 2.º rival con ella y no con la del rival."""
+    from battlelens.core.profiles import Profile, Region
+
+    controller.profiles.save(Profile("Dobles", Region(0.76, 0.03, 0.22, 0.06), game="sword-shield",
+                                     rival2_region=Region(0.49, 0.03, 0.22, 0.06),
+                                     rival_doubles_region=Region(0.2, 0.03, 0.22, 0.06)), activate=True)
+    shown = []
+    monkeypatch.setattr(controller.overlay, "show_battle", lambda rivals, *a: shown.append([v.name for v in rivals]))
+    controller._show_battle((4, 1, None), "sword-shield", None, (12, 14, None))
+    assert shown == [["Charmander", "Bulbasaur"]]
 
 
 def test_buscar_pokemon_abre_su_propia_ficha(qapp, controller, monkeypatch):
@@ -953,7 +967,8 @@ def test_atajo_de_calibrar_con_y_sin_perfil(controller, monkeypatch):
     controller.calibrate()
     controller.calibrate()  # cancelado
     assert calls == ["new", "own", "new"]
-    assert asked[0] == ("Espada", [("rival", True), ("rival2", False), ("own", True), ("moves", False)], True)
+    assert asked[0] == ("Espada", [("rival", True), ("rival_doubles", False), ("rival2", False), ("own", True),
+                                      ("moves", False)], True)
     assert not controller._modal_open
 
 
@@ -980,8 +995,9 @@ def test_aplicar_un_preset_al_perfil_activo(controller, monkeypatch):
 
     old_area = Region(0.0, 0.0, 1.0, 1.0)
     rival2 = Region(0.1, 0.1, 0.2, 0.05)
+    doubles = Region(0.1, 0.2, 0.2, 0.05)
     profile = Profile("Mi Esmeralda", Region(0.5, 0.5, 0.1, 0.1), game="emerald", rival2_region=rival2,
-                      game_area=old_area)
+                      rival_doubles_region=doubles, game_area=old_area)
     controller.profiles.save(profile)
 
     class FakeWizard:
@@ -1002,6 +1018,7 @@ def test_aplicar_un_preset_al_perfil_activo(controller, monkeypatch):
     assert updated.region != profile.region and updated.own_region is not None and updated.moves_region is not None
     new_area = Region.from_pixels(160, 40, 960, 640, 1280, 720)
     assert updated.game_area == new_area and updated.rival2_region == rival2.remap(old_area, new_area)
+    assert updated.rival_doubles_region == doubles.remap(old_area, new_area)
 
 
 def test_preset_a_mano_recalibra_sin_crear_perfil(controller, monkeypatch):

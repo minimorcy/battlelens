@@ -67,7 +67,9 @@ def read_pixel_level(crop: np.ndarray) -> int | None:
     glyphs = []
     for x0, x1 in _runs(ink.any(axis=0)):
         rows = np.flatnonzero(ink[:, x0:x1].any(axis=1))
-        if rows[-1] - rows[0] + 1 < 0.8 * ink.shape[0]:  # lo que ocupa toda la franja es el borde inclinado
+        height = rows[-1] - rows[0] + 1
+        # Lo que ocupa toda la franja es el borde inclinado; con filas vacías, el borde escalonado de DS
+        if height < 0.8 * ink.shape[0] and len(rows) == height:
             glyphs.append(ink[rows[0]:rows[-1] + 1, x0:x1])
     if not glyphs:
         return None

@@ -57,6 +57,7 @@ EN: dict[str, str] = {
     "Salir": "Quit",
     "(no hay ventanas)": "(no windows)",
     "(ninguno: calibra uno)": "(none: calibrate one)",
+    "1.er rival (combates dobles)": "1st opponent (double battles)",
     "2.º rival (combates dobles)": "2nd opponent (double battles)",
     "Sin especificar": "Unspecified",
     # ---- Ajustes (ui/settings.py) ----

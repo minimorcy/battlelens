@@ -16,3 +16,8 @@ def test_nombre_de_otro_idioma_no_gana_a_una_mala_lectura():
 def test_w_y_m_confundidas_con_u_y_n():
     result = NameMatcher(Pokedex.load()).match("p auno LV22", ("es", "en"))
     assert (result.species_id, result.score) == (922, 97.0)
+
+
+def test_x_confundida_con_h():
+    result = NameMatcher(Pokedex.load()).match("Hatu", ("es", "en"))
+    assert (result.species_id, result.score) == (178, 97.0)

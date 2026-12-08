@@ -88,6 +88,7 @@ class Profile:
     id: str = field(default_factory=lambda: uuid.uuid4().hex[:12])
     created_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat(timespec="seconds"))
     game: str | None = None  # id del grupo de versiones (p. ej. "sword-shield"); None = sin especificar
+    rival_doubles_region: Region | None = None  # nombre del 1.er rival en combates dobles
     rival2_region: Region | None = None  # nombre del 2.º rival (combates dobles)
     own_region: Region | None = None  # nombre de tu Pokémon
     moves_region: Region | None = None  # menú de ataques; no es una región de nombre (add-own-moves D1)
@@ -108,13 +109,15 @@ class Profile:
         return replace(self, game=game)
 
     def with_role_region(self, role: str, region: Region | None) -> Profile:
-        """Cambia la región de un rol: "rival", "rival2", "own" o "moves" (None la quita, salvo "rival")."""
+        """Cambia la región de un rol: "rival", "rival2", "rival_doubles", "own" o "moves" (None la quita, salvo "rival")."""
         if role == "rival":
             if region is None:
                 raise ProfileError(_("La región del rival es obligatoria"))
             return replace(self, region=region)
         if role == "rival2":
             return replace(self, rival2_region=region)
+        if role == "rival_doubles":
+            return replace(self, rival_doubles_region=region)
         if role == "own":
             return replace(self, own_region=region)
         if role == "moves":
@@ -129,12 +132,14 @@ class Profile:
         def move(region: Region | None) -> Region | None:
             return region.remap(self.game_area, area) if region is not None else None
 
-        return replace(self, region=move(self.region), rival2_region=move(self.rival2_region),
-                       own_region=move(self.own_region), moves_region=move(self.moves_region), game_area=area)
+        return replace(self, region=move(self.region), rival_doubles_region=move(self.rival_doubles_region),
+                       rival2_region=move(self.rival2_region), own_region=move(self.own_region),
+                       moves_region=move(self.moves_region), game_area=area)
 
     def regions(self) -> dict[str, Region]:
-        """Regiones configuradas en orden fijo: rival, rival2, own (design.md D1)."""
-        found = {"rival": self.region, "rival2": self.rival2_region, "own": self.own_region}
+        """Regiones configuradas en orden fijo: rival, rival2, rival_doubles, own (design.md D1)."""
+        found = {"rival": self.region, "rival2": self.rival2_region,
+                 "rival_doubles": self.rival_doubles_region, "own": self.own_region}
         return {role: region for role, region in found.items() if region is not None}
 
     def to_dict(self) -> dict:
@@ -153,6 +158,8 @@ class Profile:
                 id=data["id"],
                 created_at=data["created_at"],
                 game=data.get("game"),
+                rival_doubles_region=(
+                    Region(**data["rival_doubles_region"]) if data.get("rival_doubles_region") else None),
                 rival2_region=Region(**data["rival2_region"]) if data.get("rival2_region") else None,
                 own_region=Region(**data["own_region"]) if data.get("own_region") else None,
                 moves_region=Region(**data["moves_region"]) if data.get("moves_region") else None,

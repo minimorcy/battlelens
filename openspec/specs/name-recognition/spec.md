@@ -4,7 +4,7 @@
 Convertir la región calibrada de una captura en una especie: preprocesado, OCR nativo de Windows y coincidencia aproximada multilingüe.
 ## Requirements
 ### Requirement: Recorte de la región
-El sistema SHALL recortar de una misma captura cada región configurada en el perfil activo (rival, 2.º rival y tu Pokémon), convirtiendo las fracciones a píxeles según el tamaño actual de la captura, y SHALL leer cada recorte por separado con el mismo procedimiento de preprocesado, OCR y coincidencia.
+El sistema SHALL recortar de una misma captura cada región configurada en el perfil activo (rival, 1.er rival en dobles, 2.º rival y tu Pokémon), convirtiendo las fracciones a píxeles según el tamaño actual de la captura, y SHALL leer cada recorte por separado con el mismo procedimiento de preprocesado, OCR y coincidencia. Si el perfil tiene región del 1.er rival en dobles, el sistema SHALL leer primero la del 2.º rival: si reconoce una especie, el combate es doble y el primer rival MUST leerse en la región del 1.er rival en dobles; si no, en la región del rival. El resultado tiene siempre un único primer rival.
 
 #### Scenario: Ventana redimensionada
 - **WHEN** el perfil se calibró a 960×640 y la captura actual es de 1440×960
@@ -17,6 +17,14 @@ El sistema SHALL recortar de una misma captura cada región configurada en el pe
 #### Scenario: Apodo en tu Pokémon
 - **WHEN** tu Pokémon tiene un apodo que no coincide con ninguna especie
 - **THEN** el resultado de esa región es «no reconocido» y los de los rivales no se ven afectados
+
+#### Scenario: Combate doble con región propia
+- **WHEN** el perfil tiene región del 1.er rival en dobles y la del 2.º rival reconoce a Rattata
+- **THEN** el primer rival se lee en la región del 1.er rival en dobles y no en la del rival
+
+#### Scenario: Combate individual con región de dobles
+- **WHEN** el perfil tiene región del 1.er rival en dobles y la del 2.º rival no reconoce ninguna especie
+- **THEN** el primer rival se lee en la región del rival
 
 ### Requirement: Preprocesado para OCR
 El sistema SHALL generar a partir del recorte, en este orden: el recorte original sin procesar; variantes en escala de grises sin binarizar, con la altura normalizada a varios valores (para texto suavizado de juegos 3D y regiones con fondos mezclados); y variantes binarizadas para fuentes pixeladas (escala de grises, binarización con normalización de polaridad a texto oscuro sobre fondo claro y altura normalizada entre 18 y 40 px con vecino más próximo al ampliar, con y sin un desenfoque leve). Todas las variantes procesadas MUST llevar margen blanco.
@@ -64,7 +72,7 @@ El sistema SHALL normalizar tanto el texto del OCR como los nombres del dataset:
 - **THEN** se eliminan los indicadores de nivel antes de comparar y queda "PIDGEY"
 
 ### Requirement: Coincidencia aproximada multilingüe
-El sistema SHALL comparar con los nombres normalizados de todas las especies en inglés, español, francés, alemán e italiano los siguientes candidatos: el texto completo normalizado; si hay varias palabras, cada palabra y cada par de palabras contiguas de 4 o más caracteres (con una penalización de 5 puntos); y cada candidato de 6 o más caracteres sin sus 1-2 últimos caracteres (con una penalización de 2 puntos por carácter), para absorber símbolos de género leídos como letras. Cada candidato SHALL compararse también con las letras que el OCR confunde unificadas («A» con «R», «D» con «O», «W» con «U» y «M» con «N»), con una penalización de 3 puntos. El sistema MUST devolver la especie con mayor puntuación penalizada (0–100) junto a esa puntuación.
+El sistema SHALL comparar con los nombres normalizados de todas las especies en inglés, español, francés, alemán e italiano los siguientes candidatos: el texto completo normalizado; si hay varias palabras, cada palabra y cada par de palabras contiguas de 4 o más caracteres (con una penalización de 5 puntos); y cada candidato de 6 o más caracteres sin sus 1-2 últimos caracteres (con una penalización de 2 puntos por carácter), para absorber símbolos de género leídos como letras. Cada candidato SHALL compararse también con las letras que el OCR confunde unificadas («A» con «R», «D» con «O», «W» con «U», «M» con «N» y «X» con «H»), con una penalización de 3 puntos. El sistema MUST devolver la especie con mayor puntuación penalizada (0–100) junto a esa puntuación.
 
 #### Scenario: Error típico de OCR
 - **WHEN** el OCR devuelve "P1DGEY"
@@ -93,6 +101,10 @@ El sistema SHALL comparar con los nombres normalizados de todas las especies en 
 #### Scenario: «W» leída como «u» y «M» como «n»
 - **WHEN** el OCR devuelve "p auno LV22"
 - **THEN** se resuelve a Pawmo (#922) con puntuación 97
+
+#### Scenario: «X» leída como «H»
+- **WHEN** el OCR devuelve "Hatu" en un juego en español (la «X» de la fuente de DS leída como «H»)
+- **THEN** se resuelve a Xatu (#178) con puntuación 97
 
 ### Requirement: Umbral de confianza
 El sistema SHALL considerar reconocido un resultado solo si su puntuación es ≥ 80 (configurable) y MUST informar de "no reconocido" incluyendo el texto leído cuando no lo sea.

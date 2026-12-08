@@ -122,6 +122,51 @@ def test_tres_regiones_desde_una_captura(dex):
     assert result.fingerprint.shape == (12, 96)
 
 
+def _read_regions(dex, names, roles, monkeypatch):
+    """Recortes distinguibles (un valor de gris por rol); el OCR falso devuelve `names[rol]` según el recorte
+    (el preprocesado cambia la imagen, así que el rol se resuelve antes, en `read_crop`)."""
+    from battlelens import pipeline
+
+    crops = {role: np.full((8, 8, 3), i + 1, np.uint8) for i, role in enumerate(roles)}
+    by_value = {i + 1: role for i, role in enumerate(roles)}
+    real = pipeline.read_crop
+
+    def read_crop(crop, ocr_fn, matcher, languages):
+        text = names[by_value[int(crop[0, 0, 0])]]
+        return real(crop, lambda image, langs: FakeOcr(text), matcher, languages)
+
+    monkeypatch.setattr(pipeline, "read_crop", read_crop)
+    return crops, pipeline.read_regions(crops, None, NameMatcher(dex), ("es",))
+
+
+def test_sin_region_de_dobles_se_lee_rival(dex, monkeypatch):
+    _, readings = _read_regions(dex, {"rival": "PIDGEY", "rival2": "RATTATA"}, ("rival", "rival2"), monkeypatch)
+    assert readings["rival"].match.species_id == 16 and readings["rival2"].match.species_id == 19
+
+
+def test_con_region_de_dobles_y_rival2_reconocido_se_lee_esa(dex, monkeypatch):
+    names = {"rival": "PIDGEY", "rival_doubles": "CHARIZARD", "rival2": "RATTATA"}
+    _, readings = _read_regions(dex, names, ("rival", "rival_doubles", "rival2"), monkeypatch)
+    assert readings["rival"].match.species_id == 6 and readings["rival2"].match.species_id == 19
+    assert "rival_doubles" not in readings
+
+
+def test_con_region_de_dobles_y_rival2_vacio_se_lee_rival(dex, monkeypatch):
+    names = {"rival": "PIDGEY", "rival_doubles": "CHARIZARD", "rival2": "~~##"}
+    _, readings = _read_regions(dex, names, ("rival", "rival_doubles", "rival2"), monkeypatch)
+    assert readings["rival"].match.species_id == 16 and not readings["rival2"].match.recognized
+    assert "rival_doubles" not in readings
+
+
+@pytest.mark.parametrize("rival2, expected", [("RATTATA", "rival_doubles"), ("~~##", "rival")])
+def test_rival_crop_es_el_de_la_lectura(dex, monkeypatch, rival2, expected):
+    from battlelens.pipeline import rival_crop
+
+    names = {"rival": "PIDGEY", "rival_doubles": "CHARIZARD", "rival2": rival2}
+    crops, readings = _read_regions(dex, names, ("rival", "rival_doubles", "rival2"), monkeypatch)
+    assert rival_crop(crops, readings) is crops[expected]
+
+
 def test_perfil_de_una_region_sin_cambios(dex, profile):
     p, _ = _pipeline(dex, "PIDGEY")
     result = p.run(1, profile)
