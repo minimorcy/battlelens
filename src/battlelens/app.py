@@ -892,7 +892,8 @@ class Controller(QObject):
         lang = self.config.language
         pairs = [(sid, lvl) for sid, lvl in zip((rival, rival2), levels[:2]) if sid is not None]
         profile = self.profiles.active
-        if profile is not None and profile.rival2_region is not None and profile.rival2_region.x < profile.region.x:
+        first = profile and (profile.rival_doubles_region or profile.region)  # en dobles, su región si la hay (D3)
+        if profile is not None and profile.rival2_region is not None and profile.rival2_region.x < first.x:
             pairs.reverse()  # fichas en el orden de los recuadros en pantalla, de izquierda a derecha
         # La forma elegida se olvida cuando la especie deja de estar entre los rivales (add-alternate-forms D4)
         self._form_choice = {sid: f for sid, f in self._form_choice.items() if sid in (rival, rival2)}
@@ -1160,8 +1161,8 @@ class Controller(QObject):
             self.calibrate_region(choice)
 
     def _ask_calibration_target(self, profile: Profile, allow_new: bool) -> str | None:
-        regions = {"rival": profile.region, "rival2": profile.rival2_region, "own": profile.own_region,
-                   "moves": profile.moves_region}
+        regions = {"rival": profile.region, "rival_doubles": profile.rival_doubles_region,
+                   "rival2": profile.rival2_region, "own": profile.own_region, "moves": profile.moves_region}
         options = [(role, _(label), regions[role] is not None) for role, label, _removable in REGION_ROWS]
         modal = self._modal_open
         self._modal_open = True
@@ -1281,11 +1282,14 @@ class Controller(QObject):
                 self.calibrate_region(choice)
             return
         regions, game_area = self._preset_regions(wizard, image)
-        rival2 = profile.rival2_region  # los presets no lo traen: se lleva a la nueva imagen del juego
-        if rival2 is not None and profile.game_area is not None and game_area is not None:
-            rival2 = rival2.remap(profile.game_area, game_area)
+        def keep(region: Region | None) -> Region | None:  # los presets no las traen: a la nueva imagen del juego
+            if region is not None and profile.game_area is not None and game_area is not None:
+                return region.remap(profile.game_area, game_area)
+            return region
+
         updated = replace(profile, region=regions["rival"], own_region=regions.get("own"),
-                          moves_region=regions.get("moves"), rival2_region=rival2, game=wizard.game_id,
+                          moves_region=regions.get("moves"), rival2_region=keep(profile.rival2_region),
+                          rival_doubles_region=keep(profile.rival_doubles_region), game=wizard.game_id,
                           game_area=game_area)
         self.profiles.save(updated, activate=True)
         self.battle.reset()  # la huella cambia de forma al cambiar las regiones
@@ -1295,18 +1299,18 @@ class Controller(QObject):
         self.tray.notify(_("«{name}»: preset aplicado.", name=profile.name))
 
     def _calibrate_new_with(self, image) -> None:
-        """Calibración a mano de un perfil nuevo: el rival y, opcionalmente, el 2.º rival, tu Pokémon y el menú
-        de ataques."""
+        """Calibración a mano de un perfil nuevo: el rival y, opcionalmente, el 1.er rival en dobles, el 2.º rival,
+        tu Pokémon y el menú de ataques."""
         title = _("Calibrar nuevo perfil")
-        dialog = CalibrationDialog(image, f"{title} (1/4)")
+        dialog = CalibrationDialog(image, f"{title} (1/5)")
         if not dialog.exec() or dialog.region is None:
             return
         detection = self.detector.detect_version(self._current_title())
         guess = detection.game_id if detection else None
         game_area = self.pipeline.game_area.area(image, guess)
         regions = {"rival": dialog.region}
-        for step, role in enumerate(("rival2", "own", "moves"), start=2):
-            dialog = CalibrationDialog(image, f"{title} ({step}/4)", self.REGION_TARGETS[role], optional=True,
+        for step, role in enumerate(("rival_doubles", "rival2", "own", "moves"), start=2):
+            dialog = CalibrationDialog(image, f"{title} ({step}/5)", self.REGION_TARGETS[role], optional=True,
                                        recapture=self._capture_for_calibration)
             if dialog.exec() and dialog.region is not None:
                 regions[role] = self._anchor_region(dialog.region, dialog.image, guess, image)
@@ -1322,7 +1326,8 @@ class Controller(QObject):
         if game_id != guess:
             game_area = self.pipeline.game_area.area(image, game_id)
         profile = Profile(name, regions["rival"], game=game_id, own_region=regions.get("own"),
-                          moves_region=regions.get("moves"), rival2_region=regions.get("rival2"), game_area=game_area)
+                          moves_region=regions.get("moves"), rival2_region=regions.get("rival2"),
+                          rival_doubles_region=regions.get("rival_doubles"), game_area=game_area)
         self.profiles.save(profile, activate=True)
         self.battle.reset()
         self._save_state()
@@ -1339,6 +1344,7 @@ class Controller(QObject):
 
     REGION_TARGETS = {
         "rival": N_("nombre del Pokémon rival"),
+        "rival_doubles": N_("nombre del 1.er Pokémon rival en combates dobles"),
         "rival2": N_("nombre del 2.º Pokémon rival"),
         "own": N_("nombre de tu Pokémon"),
         "moves": N_("menú de ataques (los 4 movimientos)"),

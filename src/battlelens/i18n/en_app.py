@@ -51,6 +51,7 @@ EN: dict[str, str] = {
     "Mi juego": "My game",
     "Perfil «{name}» creado y activo.": 'Profile "{name}" created and active.',
     "nombre del Pokémon rival": "opponent Pokémon's name",
+    "nombre del 1.er Pokémon rival en combates dobles": "1st opponent Pokémon's name in double battles",
     "nombre del 2.º Pokémon rival": "2nd opponent Pokémon's name",
     "nombre de tu Pokémon": "your Pokémon's name",
     "menú de ataques (los 4 movimientos)": "move menu (the 4 moves)",

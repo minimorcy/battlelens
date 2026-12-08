@@ -58,6 +58,29 @@ def test_regiones_en_orden_fijo():
     assert list(Profile("Simple", R1).regions()) == ["rival"]
 
 
+RD = Region(0.6, 0.1, 0.2, 0.05)
+
+
+def test_region_rival_dobles_en_su_orden():
+    p = Profile("Dobles", R1, rival2_region=R2, own_region=OWN).with_role_region("rival_doubles", RD)
+    assert list(p.regions()) == ["rival", "rival2", "rival_doubles", "own"]
+    assert p.rival_doubles_region == RD
+
+
+def test_quitar_region_rival_dobles():
+    p = Profile("Dobles", R1, rival_doubles_region=RD)
+    assert p.with_role_region("rival_doubles", None).rival_doubles_region is None
+
+
+def test_region_rival_dobles_ida_y_vuelta(tmp_path):
+    store = ProfileStore(tmp_path)
+    p = Profile("Dobles", R1, rival_doubles_region=RD)
+    store.save(p)
+    other = ProfileStore(tmp_path)
+    other.load()
+    assert other.profiles[p.id].rival_doubles_region == RD
+
+
 def test_quitar_regiones():
     p = Profile("Dobles", R1, rival2_region=R2, own_region=OWN)
     assert list(p.with_role_region("rival2", None).regions()) == ["rival", "own"]
@@ -83,7 +106,7 @@ def test_perfil_sin_regiones_opcionales(tmp_path):
     store = ProfileStore(tmp_path)
     store.load()
     p = store.profiles["old00001"]
-    assert p.rival2_region is None and p.own_region is None
+    assert p.rival2_region is None and p.own_region is None and p.rival_doubles_region is None
 
 
 # ---- clave de combate ------------------------------------------------------------
