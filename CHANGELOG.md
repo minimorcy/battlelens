@@ -4,6 +4,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-08
+
 ### Añadido
 - Región opcional «1.er rival (combates dobles)» en el perfil, para los juegos en los que el nombre del primer rival está en otro sitio en los combates dobles. Si la región del 2.º rival reconoce un Pokémon, el combate se considera doble y el primer rival se lee ahí; si no, en «Rival». «Calibrar a mano…» pasa a cinco pasos, y Ajustes y «Modificar o crear perfil…» permiten calibrarla y quitarla. Al aplicar un preset se conserva. Los perfiles antiguos funcionan igual.
 
