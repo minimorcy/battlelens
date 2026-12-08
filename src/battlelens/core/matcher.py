@@ -11,8 +11,9 @@ from .pokedex import Pokedex
 
 DEFAULT_THRESHOLD = 80.0
 # Letras que el OCR confunde («A» leída como «R», «D» como «O» en GBA/DS; «W» como «u» y «M» como «n»,
-# «Pawmo» → «p auno»): se compara también con ellas unificadas, con una pequeña penalización.
-PIXEL_CONFUSIONS = str.maketrans("ADWM", "ROUN")
+# «Pawmo» → «p auno»; «X» como «H», «Xatu» → «Hatu»): se compara también con ellas unificadas, con una
+# pequeña penalización.
+PIXEL_CONFUSIONS = str.maketrans("ADWMX", "ROUNH")
 CONFUSION_PENALTY = 3.0
 MATCH_LANGUAGES = ("en", "es", "fr", "de", "it")
 # Nombre que solo existe en un idioma distinto del del juego (p. ej. «Blanas», Nuzleaf en alemán, frente a

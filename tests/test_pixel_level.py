@@ -1,5 +1,7 @@
 """Nivel leído por la forma de los dígitos de la fuente de GBA (fix del nivel en GBA)."""
 
+from pathlib import Path
+
 import numpy as np
 import pytest
 from PIL import Image, ImageDraw, ImageFont
@@ -30,6 +32,12 @@ def _gba_box(level: int, font: int = 0, scale: int = 4) -> np.ndarray:
 @pytest.mark.parametrize("font", [0, 1])
 def test_digitos_de_gba(level, font):
     assert read_pixel_level(_gba_box(level, font)) == level
+
+
+@pytest.mark.parametrize("nombre, level", [("xatu-lv48.png", 48), ("misdreavus-lv9.png", 9)])
+def test_recortes_reales_de_ds(nombre, level):
+    img = np.asarray(Image.open(Path(__file__).parent / "fixtures" / "ds" / nombre).convert("RGB"))
+    assert read_pixel_level(img) == level
 
 
 def test_texto_claro_sobre_oscuro_no_se_lee():

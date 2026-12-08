@@ -6,11 +6,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ### Corregido
 - La evolución de las formas regionales muestra su propia condición: Vulpix de Alola evoluciona a Ninetales con Piedra Hielo, no con Piedra Fuego.
+- En los juegos de DS de 4.ª generación (HeartGold/SoulSilver) se reconoce a Xatu (antes se leía «Hatu») y se lee el nivel cuando la caja de combate tiene el borde escalonado justo después de los dígitos (p. ej. Misdreavus Nv. 9).
 
 ### English
 
 **Fixed**
 - The evolution of regional forms shows their own condition: Alolan Vulpix evolves into Ninetales with an Ice Stone, not a Fire Stone.
+- In 4th-generation DS games (HeartGold/SoulSilver), Xatu is now recognized (it used to be read as "Hatu") and the level is read when the battle box has a stepped border right after the digits (e.g. Misdreavus Lv. 9).
 
 ## [0.12.0] - 2026-11-29
 
