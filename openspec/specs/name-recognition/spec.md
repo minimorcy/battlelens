@@ -64,7 +64,7 @@ El sistema SHALL normalizar tanto el texto del OCR como los nombres del dataset:
 - **THEN** se eliminan los indicadores de nivel antes de comparar y queda "PIDGEY"
 
 ### Requirement: Coincidencia aproximada multilingüe
-El sistema SHALL comparar con los nombres normalizados de todas las especies en inglés, español, francés, alemán e italiano los siguientes candidatos: el texto completo normalizado; si hay varias palabras, cada palabra y cada par de palabras contiguas de 4 o más caracteres (con una penalización de 5 puntos); y cada candidato de 6 o más caracteres sin sus 1-2 últimos caracteres (con una penalización de 2 puntos por carácter), para absorber símbolos de género leídos como letras. Cada candidato SHALL compararse también con las letras que el OCR confunde unificadas («A» con «R», «D» con «O», «W» con «U» y «M» con «N»), con una penalización de 3 puntos. El sistema MUST devolver la especie con mayor puntuación penalizada (0–100) junto a esa puntuación.
+El sistema SHALL comparar con los nombres normalizados de todas las especies en inglés, español, francés, alemán e italiano los siguientes candidatos: el texto completo normalizado; si hay varias palabras, cada palabra y cada par de palabras contiguas de 4 o más caracteres (con una penalización de 5 puntos); y cada candidato de 6 o más caracteres sin sus 1-2 últimos caracteres (con una penalización de 2 puntos por carácter), para absorber símbolos de género leídos como letras. Cada candidato SHALL compararse también con las letras que el OCR confunde unificadas («A» con «R», «D» con «O», «W» con «U», «M» con «N» y «X» con «H»), con una penalización de 3 puntos. El sistema MUST devolver la especie con mayor puntuación penalizada (0–100) junto a esa puntuación.
 
 #### Scenario: Error típico de OCR
 - **WHEN** el OCR devuelve "P1DGEY"
@@ -93,6 +93,10 @@ El sistema SHALL comparar con los nombres normalizados de todas las especies en 
 #### Scenario: «W» leída como «u» y «M» como «n»
 - **WHEN** el OCR devuelve "p auno LV22"
 - **THEN** se resuelve a Pawmo (#922) con puntuación 97
+
+#### Scenario: «X» leída como «H»
+- **WHEN** el OCR devuelve "Hatu" en un juego en español (la «X» de la fuente de DS leída como «H»)
+- **THEN** se resuelve a Xatu (#178) con puntuación 97
 
 ### Requirement: Umbral de confianza
 El sistema SHALL considerar reconocido un resultado solo si su puntuación es ≥ 80 (configurable) y MUST informar de "no reconocido" incluyendo el texto leído cuando no lo sea.
