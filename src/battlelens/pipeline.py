@@ -175,7 +175,7 @@ class GameAreaTracker:
 
 
 def crop_regions(frame: np.ndarray, profile: Profile) -> dict[str, np.ndarray]:
-    """Recorta de una misma captura cada región configurada (rival, rival2, own)."""
+    """Recorta de una misma captura cada región configurada (rival, rival2, rival_doubles, own)."""
     return {role: crop_region(frame, region) for role, region in profile.regions().items()}
 
 
@@ -187,7 +187,24 @@ def combined_fingerprint(crops: dict[str, np.ndarray]) -> np.ndarray:
 def read_regions(
     crops: dict[str, np.ndarray], ocr_fn: OcrFn, matcher: NameMatcher, languages: tuple[str, ...]
 ) -> dict[str, CropReading]:
-    return {role: read_crop(crop, ocr_fn, matcher, languages) for role, crop in crops.items()}
+    """Lee cada recorte. Con `rival_doubles`, el rival sale de ese recorte si `rival2` reconoce especie
+    (combate doble) y del de `rival` si no; el resultado no trae `rival_doubles` (add-doubles-rival-region D2)."""
+    crops = dict(crops)
+    doubles = crops.pop("rival_doubles", None)
+    if doubles is None or "rival2" not in crops:
+        return {role: read_crop(crop, ocr_fn, matcher, languages) for role, crop in crops.items()}
+    rival2 = read_crop(crops["rival2"], ocr_fn, matcher, languages)
+    source = doubles if rival2.match.recognized else crops["rival"]
+    readings = {"rival": read_crop(source, ocr_fn, matcher, languages), "rival2": rival2}
+    readings.update({role: read_crop(crop, ocr_fn, matcher, languages)
+                     for role, crop in crops.items() if role not in readings})
+    return readings
+
+
+def rival_crop(crops: dict[str, np.ndarray], readings: dict[str, CropReading]) -> np.ndarray:
+    """El recorte del que salió la lectura del rival (para el volcado de depuración)."""
+    doubles = "rival_doubles" in crops and "rival2" in readings and readings["rival2"].match.recognized
+    return crops["rival_doubles" if doubles else "rival"]
 
 
 def levels_of(readings: dict[str, CropReading]) -> tuple[int | None, int | None, int | None]:
@@ -230,7 +247,7 @@ class RecognitionPipeline:
         lap("recorte")
         readings_by_role = read_regions(crops, self.ocr_fn, self.matcher, profile.ocr_languages)
         reading = readings_by_role["rival"]
-        crop = crops["rival"]
+        crop = rival_crop(crops, readings_by_role)
         best, best_image, readings = reading.match, reading.image, list(reading.readings)
         rival2 = readings_by_role["rival2"].match if "rival2" in readings_by_role else None
         own = readings_by_role["own"].match if "own" in readings_by_role else None

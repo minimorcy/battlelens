@@ -180,6 +180,7 @@ def main() -> int:
         (OUT / lang).mkdir(parents=True, exist_ok=True)
         games = [(g.id, g.name(lang)) for g in dex.games]
         sword = Profile(names[lang][0], Region(0.72, 0.04, 0.27, 0.09), game=GAME, id="sword",
+                        rival_doubles_region=Region(0.60, 0.04, 0.17, 0.09), rival2_region=Region(0.82, 0.04, 0.17, 0.09),
                         own_region=Region(0.0, 0.85, 0.25, 0.08), moves_region=Region(0.79, 0.55, 0.21, 0.42))
         emerald = Profile(names[lang][1], Region(0.05, 0.08, 0.45, 0.1), game="emerald", id="emerald")
         profiles = ([sword, emerald], "sword")
@@ -214,7 +215,7 @@ def main() -> int:
         from battlelens.i18n import _ as tr
         from battlelens.ui.settings import REGION_ROWS
 
-        calibrated = {"rival", "own", "moves"}
+        calibrated = {"rival", "rival_doubles", "rival2", "own", "moves"}
         recalibrate = CalibrationTargetDialog(sword.name, [(r, tr(label), r in calibrated) for r, label, _x in REGION_ROWS])
         recalibrate.show()
         save(recalibrate, "recalibrate.png", lang)

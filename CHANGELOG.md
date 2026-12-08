@@ -4,11 +4,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Unreleased]
 
+### Añadido
+- Región opcional «1.er rival (combates dobles)» en el perfil, para los juegos en los que el nombre del primer rival está en otro sitio en los combates dobles. Si la región del 2.º rival reconoce un Pokémon, el combate se considera doble y el primer rival se lee ahí; si no, en «Rival». «Calibrar a mano…» pasa a cinco pasos, y Ajustes y «Modificar o crear perfil…» permiten calibrarla y quitarla. Al aplicar un preset se conserva. Los perfiles antiguos funcionan igual.
+
 ### Corregido
 - La evolución de las formas regionales muestra su propia condición: Vulpix de Alola evoluciona a Ninetales con Piedra Hielo, no con Piedra Fuego.
 - En los juegos de DS de 4.ª generación (HeartGold/SoulSilver) se reconoce a Xatu (antes se leía «Hatu») y se lee el nivel cuando la caja de combate tiene el borde escalonado justo después de los dígitos (p. ej. Misdreavus Nv. 9).
 
 ### English
+
+**Added**
+- Optional "1st opponent (double battles)" region in the profile, for games where the first opponent's name is in a different place in double battles. If the 2nd opponent's region recognizes a Pokémon, the battle is treated as a double one and the first opponent is read there; otherwise in "Opponent". "Calibrate manually…" now has five steps, and Settings and "Edit or create profile…" let you calibrate and remove it. Applying a preset keeps it. Existing profiles work the same.
 
 **Fixed**
 - The evolution of regional forms shows their own condition: Alolan Vulpix evolves into Ninetales with an Ice Stone, not a Fire Stone.

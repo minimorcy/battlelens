@@ -129,7 +129,8 @@ def test_estado_de_las_regiones(qapp):
     profile = Profile("Esmeralda", _region()).with_role_region("own", _region(0.5))
     w = _window([profile], profile.id)
     status = {role: row[0].text() for role, row in w.region_rows.items()}
-    assert status == {"rival": "✓ Calibrada", "rival2": "Sin calibrar", "own": "✓ Calibrada", "moves": "Sin calibrar"}
+    assert status == {"rival": "✓ Calibrada", "rival_doubles": "Sin calibrar", "rival2": "Sin calibrar",
+                      "own": "✓ Calibrada", "moves": "Sin calibrar"}
     assert w.region_rows["own"][1].text() == "Recalibrar…" and w.region_rows["rival2"][1].text() == "Calibrar…"
     assert w.region_rows["rival"][2] is None  # el rival no se puede quitar
     assert not w.region_rows["own"][2].isHidden() and w.region_rows["rival2"][2].isHidden()

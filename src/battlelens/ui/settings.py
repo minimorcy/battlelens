@@ -78,6 +78,7 @@ SECTION_LABELS = {
 # Regiones del perfil: rol, nombre y si se puede quitar (spec game-profiles)
 REGION_ROWS = (
     ("rival", N_("Rival"), False),
+    ("rival_doubles", N_("1.er rival (combates dobles)"), True),
     ("rival2", N_("2.º rival (combates dobles)"), True),
     ("own", N_("Tu Pokémon"), True),
     ("moves", N_("Menú de ataques"), True),
@@ -919,8 +920,8 @@ class SettingsWindow(QWidget):
         self.game_combo.setCurrentIndex(max(self.game_combo.findData(active.game), 0))
         first = active.ocr_languages[0].split("-")[0].lower() if active.ocr_languages else "es"
         self.game_language_combo.setCurrentIndex(max(self.game_language_combo.findData(first), 0))
-        regions = {"rival": active.region, "rival2": active.rival2_region, "own": active.own_region,
-                   "moves": active.moves_region}
+        regions = {"rival": active.region, "rival_doubles": active.rival_doubles_region,
+                   "rival2": active.rival2_region, "own": active.own_region, "moves": active.moves_region}
         for role, (status, calibrate, remove) in self.region_rows.items():
             present = regions[role] is not None
             status.setText(_("✓ Calibrada") if present else _("Sin calibrar"))
