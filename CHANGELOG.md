@@ -4,6 +4,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Unreleased]
 
+### Corregido
+- La evolución de las formas regionales muestra su propia condición: Vulpix de Alola evoluciona a Ninetales con Piedra Hielo, no con Piedra Fuego.
+
+### English
+
+**Fixed**
+- The evolution of regional forms shows their own condition: Alolan Vulpix evolves into Ninetales with an Ice Stone, not a Fire Stone.
+
 ## [0.12.0] - 2026-11-29
 
 ### Añadido

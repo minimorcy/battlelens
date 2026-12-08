@@ -151,6 +151,7 @@ class Form:
     past_stats: tuple[PastStats, ...] = field(default=(), compare=False)
     kind: str = "regional"  # "regional", "mega" o "alternate" (add-alternate-forms D1)
     introduced: str | None = None  # juego (grupo de versiones) en que apareció
+    evolution: Evolution | None = None  # condición propia de la forma (fix-regional-evolutions D1)
 
     def name(self, lang: str) -> str:
         return _localized(self.names, lang, self.identifier)
@@ -341,6 +342,7 @@ class Pokedex:
                         past_stats=_past_stats(f.get("past_stats", [])),
                         kind=f.get("kind", "regional"),
                         introduced=f.get("introduced"),
+                        evolution=Evolution(**f["evolution"]) if f.get("evolution") else None,
                     )
                     for f in s.get("forms", [])
                 ),
@@ -476,9 +478,21 @@ class Pokedex:
         return labels["special"]
 
     def evolution_stages(
-        self, species_id: int, generation: int = CURRENT_GENERATION, lang: str = "es"
+        self, species_id: int, generation: int = CURRENT_GENERATION, lang: str = "es", region: str | None = None
     ) -> tuple[tuple[tuple[str, str | None], ...], ...]:
-        """Cadena completa desde la especie base, en etapas, sin especies posteriores al juego (D3)."""
+        """Cadena completa desde la especie base, en etapas, sin especies posteriores al juego (D3).
+
+        `region` (p. ej. "alola") usa la condición de la forma regional de esa región si la tiene
+        (fix-regional-evolutions D2).
+        """
+
+        def evolution(sp: Species) -> Evolution | None:
+            if region:
+                for f in sp.forms:
+                    if f.kind == "regional" and f.form.startswith(region) and f.evolution:
+                        return f.evolution
+            return sp.evolution
+
         root = self.get_species(species_id)
         while root.evolves_from and root.evolves_from in self._species:
             parent = self._species[root.evolves_from]
@@ -490,7 +504,7 @@ class Pokedex:
         first = True
         while level:
             stages.append(tuple(
-                (sp.name(lang), None if first else self.evolution_condition(sp.evolution, lang)) for sp in level
+                (sp.name(lang), None if first else self.evolution_condition(evolution(sp), lang)) for sp in level
             ))
             first = False
             level = [
@@ -606,7 +620,9 @@ class Pokedex:
             other_forms=tuple(others),
             capture_rate=species.capture_rate,
             capture_difficulty=capture_difficulty(species.capture_rate),
-            evolution=self.evolution_stages(species.id, generation, lang),
+            evolution=self.evolution_stages(
+                species.id, generation, lang, form.form.split("-")[0] if form and form.kind == "regional" else None
+            ),
             game_id=game.id if game else None,
             pokemon=source.pokemon,
             weight_kg=source.weight_kg,

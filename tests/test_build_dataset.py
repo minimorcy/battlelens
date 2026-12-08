@@ -165,3 +165,21 @@ def test_build_con_evoluciones_y_descripciones():
     assert zig["evolution"]["trigger"] == "use-item" and zig["evolution"]["item"] == "fire-stone"
     assert data["items"] == {"fire-stone": {"es": "Piedra Fuego"}}
     assert data["ability_descriptions"]["pickup"]["es"] == "Puede recoger objetos tras el combate."
+
+
+def test_build_con_evolucion_de_forma_regional():
+    # Como Ninetales: Piedra Fuego la especie, Piedra Hielo la forma regional (aquí, Zigzagoon de Galar)
+    tables = _mini_tables()
+    tables["pokemon_evolution"] = _rows(
+        "id,evolved_species_id,evolution_trigger_id,version_group_id,is_default,trigger_item_id,minimum_level,"
+        "gender_id,location_id,held_item_id,time_of_day,known_move_id,known_move_type_id,minimum_happiness,"
+        "evolved_pokemon_form_id",
+        "1,263,3,5,1,885,,,,,,,,,10333",
+        "2,263,3,5,0,82,,,,,,,,,",
+    )
+    tables["evolution_triggers"] = _rows("id,identifier", "3,use-item")
+    tables["items"] = _rows("id,identifier", "82,fire-stone", "885,ice-stone")
+    data = build_dataset.build(tables)
+    zig = data["species"][0]
+    assert zig["evolution"]["item"] == "fire-stone"
+    assert zig["forms"][0]["evolution"]["item"] == "ice-stone"

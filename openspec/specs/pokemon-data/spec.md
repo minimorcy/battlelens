@@ -95,7 +95,7 @@ El sistema SHALL resolver, para una especie y un juego opcional, la vista que se
 - **THEN** en «otras formas» aparecen Mega Charizard X (Fuego/Dragón) y Mega Charizard Y (Fuego/Volador)
 
 ### Requirement: Cadena evolutiva según el juego
-El sistema SHALL calcular, para una especie y un juego opcional, su cadena evolutiva completa (desde la especie base hasta las últimas evoluciones, incluidas las ramas) agrupada en etapas, con la condición de cada evolución en el idioma de la interfaz. MUST omitir las especies introducidas en una generación posterior a la del juego. Las condiciones se expresan como: «Nv. N», el nombre del objeto, «Intercambio» (con el objeto equipado si lo hay), «Amistad» (con «de día» o «de noche» si aplica) o «Especial» para el resto.
+El sistema SHALL calcular, para una especie y un juego opcional, su cadena evolutiva completa (desde la especie base hasta las últimas evoluciones, incluidas las ramas) agrupada en etapas, con la condición de cada evolución en el idioma de la interfaz. MUST omitir las especies introducidas en una generación posterior a la del juego. Las condiciones se expresan como: «Nv. N», el nombre del objeto, «Intercambio» (con el objeto equipado si lo hay), «Amistad» (con «de día» o «de noche» si aplica) o «Especial» para el resto. Si la ficha muestra una forma regional, cada especie de la cadena que tenga una forma de esa misma región con condición de evolución propia MUST mostrar esa condición en lugar de la de la especie.
 
 #### Scenario: Cadena lineal
 - **WHEN** se calcula la cadena de Charmeleon (#5)
@@ -112,6 +112,14 @@ El sistema SHALL calcular, para una especie y un juego opcional, su cadena evolu
 #### Scenario: Sin evolución
 - **WHEN** se calcula la cadena de Tauros (#128)
 - **THEN** la cadena tiene una sola etapa y la ficha no muestra el apartado de evolución
+
+#### Scenario: Forma regional
+- **WHEN** la ficha muestra a Vulpix de Alola (#37), elegida a mano o automática en `sun-moon`
+- **THEN** la cadena es Vulpix → Ninetales (Piedra Hielo)
+
+#### Scenario: Forma normal
+- **WHEN** la ficha muestra a Vulpix (#37) en `red-blue`
+- **THEN** la cadena es Vulpix → Ninetales (Piedra Fuego)
 
 ### Requirement: Dificultad de captura
 El sistema SHALL clasificar el ratio de captura (1-255) en: «Fácil» (≥ 190), «Media» (≥ 75), «Difícil» (≥ 25) y «Muy difícil» (< 25).
