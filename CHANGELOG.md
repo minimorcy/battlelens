@@ -4,6 +4,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Unreleased]
 
+### Cambiado
+- La detección automática apunta en `app.log` el texto del OCR que no reconoce y los Pokémon cuyo nivel no lee (una vez por texto y sesión), para poder diagnosticar los nombres mal leídos con el informe de problemas.
+
+### English
+
+**Changed**
+- Automatic detection now writes to `app.log` the OCR text it fails to recognize and the Pokémon whose level it cannot read (once per text and session), so misread names can be diagnosed from the problem report.
+
 ## [0.13.0] - 2026-12-08
 
 ### Añadido

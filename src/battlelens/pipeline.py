@@ -211,6 +211,26 @@ def levels_of(readings: dict[str, CropReading]) -> tuple[int | None, int | None,
     return tuple(readings[r].level if r in readings else None for r in ("rival", "rival2", "own"))  # type: ignore[return-value]
 
 
+MISREAD_MIN_SCORE = 50.0  # por debajo, el texto es ruido del OCR y solo llenaría el registro
+MISREAD_MAX = 300  # tope por sesión: fuera del combate la región puede leer textos distintos sin parar
+
+
+def log_misreads(readings: dict[str, CropReading], seen: set) -> None:
+    """Apunta, una vez por sesión, los textos sin reconocer y los Pokémon sin nivel (log-unrecognized-readings)."""
+    for role, reading in readings.items():
+        if len(seen) >= MISREAD_MAX:
+            return
+        match, text = reading.match, reading.match.raw_text.strip()
+        if match.recognized:
+            if reading.level is None and (role, match.species_id) not in seen:
+                seen.add((role, match.species_id))
+                log.info("Sin nivel en %s: %s, lecturas=%r", role, match.matched_name, list(reading.readings))
+        elif text and match.score >= MISREAD_MIN_SCORE and (role, text) not in seen:
+            seen.add((role, text))
+            log.info("Sin reconocer en %s: OCR=%r (más parecido: %s, %.0f), lecturas=%r",
+                     role, text, match.matched_name, match.score, list(reading.readings))
+
+
 class RecognitionPipeline:
     def __init__(
         self,
