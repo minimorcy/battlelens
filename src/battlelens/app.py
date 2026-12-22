@@ -51,6 +51,7 @@ from .pipeline import (
     combined_fingerprint,
     crop_regions,
     levels_of,
+    log_misreads,
     read_crop,
     read_moves,
     read_regions,
@@ -130,6 +131,7 @@ class Controller(QObject):
             debug_dir=self.data_dir / "debug" if config.debug else None,
         )
         self._busy = False
+        self._misreads_seen: set = set()  # lecturas fallidas ya apuntadas en el registro esta sesión
         self._recognition_game: str | None = None
         self._pool = QThreadPool.globalInstance()
         self.pokedex = pokedex
@@ -814,6 +816,7 @@ class Controller(QObject):
 
     def _read_auto(self, crops, fp, profile: Profile):
         readings = read_regions(crops, recognize, self.pipeline.matcher, profile.ocr_languages)
+        log_misreads(readings, self._misreads_seen)
         key = tuple(readings[r].match.species_id if r in readings else None for r in ("rival", "rival2", "own"))
         return key, fp, profile, levels_of(readings)
 

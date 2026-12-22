@@ -230,3 +230,58 @@ def test_nivel_en_la_ultima_variante():
 def test_sin_reconocer_no_busca_el_nivel():
     reading, calls = _read([])
     assert not reading.match.recognized and len(calls) == 18  # todas las variantes, sin extras
+
+
+# ---- registro de lecturas fallidas (log-unrecognized-readings) ----------------------
+
+
+def _reading(dex, text, readings=None):
+    from battlelens.pipeline import CropReading
+
+    match = NameMatcher(dex).match(text, ("es",))
+    return CropReading(match, np.zeros((1, 1), np.uint8), tuple(readings or [text]))
+
+
+def test_texto_no_reconocido_se_registra_una_vez(dex, caplog):
+    """Escenario «Texto no reconocido»."""
+    from battlelens.pipeline import log_misreads
+
+    seen: set = set()
+    with caplog.at_level("INFO", logger="battlelens.pipeline"):
+        for _ in range(2):
+            log_misreads({"rival": _reading(dex, "lunch lag")}, seen)
+    lines = [r.getMessage() for r in caplog.records]
+    assert len(lines) == 1
+    assert "'lunch lag'" in lines[0] and "MUNCHLAX" in lines[0] and "78" in lines[0]
+
+
+def test_texto_que_no_es_un_nombre_no_se_registra(dex, caplog):
+    """Escenario «Texto que no es un nombre»."""
+    from battlelens.pipeline import log_misreads
+
+    with caplog.at_level("INFO", logger="battlelens.pipeline"):
+        log_misreads({"rival": _reading(dex, "   "), "own": _reading(dex, "10")}, set())
+    assert not caplog.records
+
+
+def test_pokemon_sin_nivel_se_registra_una_vez(dex, caplog):
+    """Escenario «Pokémon sin nivel»."""
+    from battlelens.pipeline import log_misreads
+
+    seen: set = set()
+    with caplog.at_level("INFO", logger="battlelens.pipeline"):
+        for _ in range(2):
+            log_misreads({"rival": _reading(dex, "Pancham", ["Pancham", "Pancham*"]),
+                          "own": _reading(dex, "Oddish Nv. 12")}, seen)
+    lines = [r.getMessage() for r in caplog.records]
+    assert len(lines) == 1 and "PANCHAM" in lines[0] and "Pancham*" in lines[0]
+
+
+def test_el_registro_de_lecturas_fallidas_tiene_tope(dex, caplog):
+    """Escenario «Tope por sesión»."""
+    from battlelens.pipeline import MISREAD_MAX, log_misreads
+
+    seen = {("rival", str(i)) for i in range(MISREAD_MAX)}
+    with caplog.at_level("INFO", logger="battlelens.pipeline"):
+        log_misreads({"rival": _reading(dex, "lunch lag")}, seen)
+    assert not caplog.records
